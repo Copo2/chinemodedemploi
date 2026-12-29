@@ -1,0 +1,265 @@
+# Génère le site statique « Chine mode d'emploi » (FR + /en) dans le dossier courant.
+# Lancer : python build.py   (depuis C:\Users\nilsv\chine-voyage\site)
+import json, os, html, datetime
+from content_fr import ARTICLES as FR
+from content_en import ARTICLES as EN
+
+DOMAIN = "https://chinemodedemploi.fr"
+GUIDE = "https://nilsvance.gumroad.com/l/heqkti"
+AFF = "Allianceid=11877727&amp;SID=339321641"
+TODAY = datetime.date.today().isoformat()
+MAJ_FR = "décembre 2026"
+MAJ_EN = "December 2026"
+
+PHOTOS = {  # fichier: (lieu, titre, auteur, licence, url)
+ "zhaoxing": ("Zhaoxing, Guizhou", "Sunset in Zhaoxing", "ogwen", "CC BY-SA 3.0", "https://commons.wikimedia.org/wiki/File:Sunset_in_Zhaoxing_-_panoramio.jpg"),
+ "bund": ("Le Bund, Shanghai", "Shanghai-Bund-20-Skyline-2012-gje", "Gerd Eichmann", "CC BY-SA 4.0", "https://commons.wikimedia.org/wiki/File:Shanghai-Bund-20-Skyline-2012-gje.jpg"),
+ "streetfood": ("Street food", "Chinese street food", "Jidda3711", "CC0", "https://commons.wikimedia.org/wiki/File:Chinese_street_food.jpg"),
+ "train": ("Gare de Pékin Ouest", "G category high speed train, Beijing West Railway Station", "Fabio Achilli", "CC BY 2.0", "https://commons.wikimedia.org/wiki/File:G_category_high_speed_train,_Beijing_West_Railway_Station,_China.jpg"),
+ "metro": ("Métro de Shanghai", "Shanghai Metro - Line 7 - South Yanggao Road", "Azylber", "CC BY-SA 3.0", "https://commons.wikimedia.org/wiki/File:Shanghai_Metro_-_Line_7_-_South_Yanggao_Road.JPG"),
+ "traininside": ("TGV chinois", "Interior of China Railway High-speed train", "HKFumi", "CC BY-SA 3.0", "https://commons.wikimedia.org/wiki/File:Interior_of_China_Railway_High-speed_train.jpg"),
+ "hotpot": ("Hotpot de Chongqing", "Yuanyang Chongqing Hotpot Box Hill", "Akira CA", "CC0", "https://commons.wikimedia.org/wiki/File:Yuanyang_Chongqing_Hotpot_Box_Hill.jpg"),
+ "tulou": ("Tulou de Tianluokeng, Fujian", "Earth buildings-Tianluokeng", "Gisling", "CC BY-SA 3.0", "https://commons.wikimedia.org/wiki/File:Earth_buildings-Tianluokeng.jpg"),
+ "jinshanling": ("Grande Muraille à Jinshanling", "Jinshanling Great Wall, near Beijing, 2026 (1)", "Richard Mortel", "CC BY 4.0", "https://commons.wikimedia.org/wiki/File:Jinshanling_Great_Wall,_near_Beijing,_2026_(1).jpg"),
+ "shaxi": ("Shaxi, Yunnan", "Shaxi, Yunnan, China", "Matthieu Lelievre", "CC BY-SA 2.0", "https://commons.wikimedia.org/wiki/File:Shaxi,_Yunnan,_China.jpg"),
+ "xingping": ("Xingping, Guangxi", "Xingping 114", "ReeveJ", "CC BY-SA 3.0", "https://commons.wikimedia.org/wiki/File:Xingping_114.JPG"),
+ "sanqingshan": ("Sanqingshan, Jiangxi", "19190-SanQingShan", "xiquinhosilva", "CC BY 2.0", "https://commons.wikimedia.org/wiki/File:19190-SanQingShan_(45434925915).jpg"),
+ "xitang": ("Xitang, Zhejiang", "1 xitang zhejiang 2023", "Chensiyuan", "CC BY-SA 4.0", "https://commons.wikimedia.org/wiki/File:1_xitang_zhejiang_2023.jpg"),
+ "danba": ("Danba, Sichuan", "Danba diaolou", "Munford", "CC BY-SA 3.0", "https://commons.wikimedia.org/wiki/File:Danba_diaolou.jpg"),
+ "tagong": ("Tagong, Sichuan", "Jinlong Gompa monastery a Zhara Lhatse massif", "Honza.jerman", "CC BY-SA 4.0", "https://commons.wikimedia.org/wiki/File:Jinlong_Gompa_monastery_a_Zhara_Lhatse_massif.jpg"),
+ "langmusi": ("Langmusi, Gansu", "Langmusi - 3", "明雨卿晨", "CC BY-SA 2.5", "https://commons.wikimedia.org/wiki/File:Langmusi_-_3.jpg"),
+ "kaiping": ("Kaiping, Guangdong", "18075-Kaiping", "xiquinhosilva", "CC BY 2.0", "https://commons.wikimedia.org/wiki/File:18075-Kaiping_(25798329718).jpg"),
+ "quanzhou": ("Quanzhou, Fujian", "The courtyard of Quanzhou Kaiyuan Temple", "Tyg728", "CC BY-SA 4.0", "https://commons.wikimedia.org/wiki/File:The_courtyard_of_Quanzhou_Kaiyuan_Temple_20170727.jpg"),
+}
+
+CSS = """
+:root{--jade:#0f5c4d;--deep:#0f3d34;--red:#d7263d;--mint:#e4f1ec;--pink:#fde8eb;--ink:#17211e;--mute:#5b6b66;--line:#dfe8e4}
+*{box-sizing:border-box}html{-webkit-text-size-adjust:100%}
+body{margin:0;font:17px/1.65 Inter,system-ui,-apple-system,Segoe UI,Roboto,sans-serif;color:var(--ink);background:#fff}
+a{color:var(--jade)}img{max-width:100%;display:block}
+h1,h2,h3{font-family:Outfit,Inter,system-ui,sans-serif;line-height:1.2;color:var(--deep)}
+h1{font-size:clamp(30px,5vw,46px);margin:.2em 0 .4em}h2{font-size:26px;margin:1.8em 0 .5em}h3{font-size:19px;margin:1.4em 0 .3em}
+.wrap{max-width:760px;margin:0 auto;padding:0 20px}.wide{max-width:1100px}
+header.top{border-bottom:1px solid var(--line);background:#fff;position:sticky;top:0;z-index:5}
+header.top .wrap{display:flex;align-items:center;gap:18px;height:58px}
+.logo{font-family:Outfit,sans-serif;font-weight:700;font-size:19px;color:var(--deep);text-decoration:none;display:flex;align-items:center;gap:8px;white-space:nowrap}
+.logo span{background:var(--red);color:#fff;border-radius:6px;width:28px;height:28px;display:grid;place-items:center;font-size:15px}
+nav.menu{margin-left:auto;display:flex;gap:16px;font-size:15px;overflow-x:auto}nav.menu a{text-decoration:none;color:var(--ink);white-space:nowrap}
+.lang{font-size:13px;border:1px solid var(--line);border-radius:6px;padding:2px 7px;text-decoration:none}
+.hero{position:relative;color:#fff;background:var(--deep)}
+.hero img{width:100%;max-width:none;height:clamp(240px,42vw,440px);object-fit:cover;opacity:.62}
+.hero .txt{position:absolute;inset:auto 0 0 0;padding:28px 0 30px;background:linear-gradient(transparent,rgba(9,35,30,.85))}
+.hero h1{color:#fff;margin:0 0 6px}.hero p{margin:0;font-size:18px;max-width:640px}
+.cr{font-size:11px;color:var(--mute);margin:6px 0 0}.hero .cr{position:absolute;right:10px;left:10px;text-align:right;top:8px;color:#fff;opacity:.8}
+.hero .cr a{color:#fff}
+.meta{color:var(--mute);font-size:14px;margin:18px 0 0}
+.lead{font-size:19px;color:#2c3a36}
+.box{background:var(--mint);border-radius:12px;padding:16px 20px;margin:22px 0}
+.warn{background:var(--pink)}
+.box p:first-child{margin-top:0}.box p:last-child{margin-bottom:0}
+.toc{border:1px solid var(--line);border-radius:12px;padding:12px 20px;margin:22px 0;font-size:15px}
+.toc ol{margin:6px 0;padding-left:20px}
+table{border-collapse:collapse;width:100%;font-size:15px;margin:16px 0;display:block;overflow-x:auto}
+th,td{border-bottom:1px solid var(--line);padding:9px 10px;text-align:left;vertical-align:top}th{background:var(--deep);color:#fff;font-weight:600}
+.cta{background:var(--deep);color:#fff;border-radius:16px;padding:24px;margin:34px 0;display:grid;gap:16px;grid-template-columns:110px 1fr;align-items:center}
+.cta img{border-radius:8px;box-shadow:0 6px 18px rgba(0,0,0,.35)}
+.cta h3{color:#fff;margin:0 0 4px}.cta p{margin:0 0 12px;color:#cfe7df}
+.btn{display:inline-block;background:var(--red);color:#fff;font-weight:600;text-decoration:none;border-radius:999px;padding:11px 20px}
+.btn.alt{background:var(--jade)}
+.aff{display:flex;gap:10px;flex-wrap:wrap;margin:14px 0}
+figure{margin:24px 0}figure img{border-radius:12px;width:100%;height:auto;aspect-ratio:16/9;object-fit:cover}
+figcaption{font-size:13px;color:var(--mute);margin-top:6px}
+.faq details{border-bottom:1px solid var(--line);padding:10px 0}.faq summary{font-weight:600;cursor:pointer}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(250px,1fr));gap:20px;margin:20px 0 40px}
+.card{text-decoration:none;color:var(--ink);border:1px solid var(--line);border-radius:14px;overflow:hidden;background:#fff;transition:transform .15s}
+.card:hover{transform:translateY(-3px)}.card img{aspect-ratio:16/10;object-fit:cover;width:100%;height:auto}
+.card div{padding:12px 16px 16px}.card h3{margin:0 0 4px;font-size:18px}.card p{margin:0;font-size:14px;color:var(--mute)}
+.related{border-top:1px solid var(--line);margin-top:40px;padding-top:10px}
+footer{background:var(--deep);color:#cfe7df;font-size:14px;margin-top:50px;padding:30px 0}footer a{color:#fff}
+.disc{font-size:13px;color:var(--mute)}
+@media(max-width:600px){.cta{grid-template-columns:1fr}.cta img{max-width:120px}nav.menu{display:none}}
+"""
+
+L = {
+ "fr": dict(home="/", lang="fr", other="/en/", other_label="EN", menu=[("Payer","/payer-en-chine/"),("Internet","/internet-chine-esim-vpn/"),("Visa","/visa-chine/"),("Trains","/train-chine/"),("Itinéraire","/itineraire-chine-2-semaines/")],
+   maj="Mis à jour en "+MAJ_FR, toc="Sommaire", faq="Questions fréquentes", related="À lire aussi", photo="Photo",
+   foot='Chine mode d\'emploi, guide indépendant écrit par un ancien étudiant à Shanghai. Site non officiel, sans lien avec les autorités chinoises. Certains liens sont affiliés : si tu réserves ou achètes via ces liens, le site touche une petite commission, sans surcoût pour toi. <a href="/a-propos/">À propos et mentions légales</a>',
+   cta_t="Le guide complet en PDF", cta_p="22 pages illustrées : paiement, internet, trains, hôtels, budget, 3 itinéraires, 10 spots loin des foules et des cartes en chinois à montrer.", cta_b="Voir le guide · 15 €",
+   trip_train="Réserver un train sur Trip.com", trip_hotel="Trouver un hôtel sur Trip.com", trip_home="Ouvrir Trip.com", tripbase="https://fr.trip.com"),
+ "en": dict(home="/en/", lang="en", other="/", other_label="FR", menu=[("Pay","/en/pay-in-china/"),("Internet","/en/internet-china-esim-vpn/"),("Visa","/en/china-visa-free/"),("Trains","/en/china-train/"),("Itinerary","/en/china-itinerary-2-weeks/")],
+   maj="Updated "+MAJ_EN, toc="Contents", faq="FAQ", related="Read next", photo="Photo",
+   foot='China How-To is an independent guide written by a former student in Shanghai. Not an official site, no link to Chinese authorities. Some links are affiliate links: if you book through them, the site earns a small commission at no extra cost to you. <a href="/en/about/">About</a>',
+   cta_t=None, trip_train="Book a train on Trip.com", trip_hotel="Find a hotel on Trip.com", trip_home="Open Trip.com", tripbase="https://www.trip.com"),
+}
+
+def esc(s): return html.escape(s, quote=True)
+
+def credit(img, lang):
+    p = PHOTOS[img]
+    by = "par" if lang == "fr" else "by"
+    return f'{esc(p[0])} · <a href="{p[4]}" rel="nofollow">{esc(p[1])}</a>, {by} {esc(p[2])}, {p[3]}'
+
+def trip(kind, lang):
+    t = L[lang]; base = t["tripbase"]
+    url = {"train": f"{base}/trains/china/?{AFF}", "hotel": f"{base}/hotels/?{AFF}", "home": f"{base}/?{AFF}"}[kind]
+    lab = t["trip_"+kind]
+    return f'<a class="btn alt" href="{url}" rel="sponsored nofollow" target="_blank">{lab}</a>'
+
+def guide_cta(lang):
+    t = L[lang]
+    if not t["cta_t"]:
+        return ""
+    return f'''<aside class="cta"><img src="/img/cover-guide.webp" alt="Couverture du guide Chine mode d'emploi" width="110" height="155" loading="lazy">
+<div><h3>{t["cta_t"]}</h3><p>{t["cta_p"]}</p><a class="btn" href="{GUIDE}" target="_blank">{t["cta_b"]}</a></div></aside>'''
+
+def expand(body, lang):
+    body = body.replace("[[GUIDE]]", guide_cta(lang))
+    for k in ("train", "hotel", "home"):
+        body = body.replace(f"[[TRIP_{k.upper()}]]", f'<div class="aff">{trip(k, lang)}</div>')
+    import re
+    def fig(m):
+        img, cap = m.group(1), m.group(2)
+        return f'<figure><img src="/img/{img}.webp" alt="{esc(cap)}" loading="lazy" width="1200" height="675"><figcaption>{esc(cap)} · {credit(img, lang)}</figcaption></figure>'
+    body = re.sub(r"\[\[IMG (\w+)\|([^\]]+)\]\]", fig, body)
+    return body
+
+def head(lang, title, desc, path, img, alt_path=None, schema=None):
+    t = L[lang]
+    alts = ""
+    if alt_path:
+        fr, en = (path, alt_path) if lang == "fr" else (alt_path, path)
+        alts = f'<link rel="alternate" hreflang="fr" href="{DOMAIN}{fr}"><link rel="alternate" hreflang="en" href="{DOMAIN}{en}"><link rel="alternate" hreflang="x-default" href="{DOMAIN}{fr}">'
+    sch = "".join(f'<script type="application/ld+json">{json.dumps(s, ensure_ascii=False)}</script>' for s in (schema or []))
+    menu = "".join(f'<a href="{u}">{n}</a>' for n, u in t["menu"])
+    other = alt_path or t["other"]
+    logo = "Chine mode d'emploi" if lang == "fr" else "China How-To"
+    return f'''<!DOCTYPE html>
+<html lang="{lang}"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>{esc(title)}</title><meta name="description" content="{esc(desc)}">
+<link rel="canonical" href="{DOMAIN}{path}">{alts}
+<meta property="og:type" content="article"><meta property="og:title" content="{esc(title)}"><meta property="og:description" content="{esc(desc)}"><meta property="og:image" content="{DOMAIN}/img/{img}.webp"><meta property="og:url" content="{DOMAIN}{path}"><meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="/favicon.svg" type="image/svg+xml">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600&family=Outfit:wght@600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="/style.css">{sch}</head><body>
+<header class="top"><div class="wrap wide"><a class="logo" href="{t["home"]}"><span>游</span>{logo}</a><nav class="menu">{menu}</nav><a class="lang" href="{other}" hreflang="{"en" if lang=="fr" else "fr"}">{t["other_label"]}</a></div></header>
+'''
+
+def foot(lang):
+    return f'<footer><div class="wrap wide"><p>{L[lang]["foot"]}</p><p>© {datetime.date.today().year}</p></div></footer></body></html>\n'
+
+def write(path, s):
+    out = path.strip("/")
+    d = os.path.join(out) if out else "."
+    os.makedirs(d, exist_ok=True)
+    with open(os.path.join(d, "index.html"), "w", encoding="utf-8") as f:
+        f.write(s)
+
+def article_page(a, lang, all_arts, pair):
+    t = L[lang]
+    path = a["path"]
+    crumbs = {"@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": [
+        {"@type": "ListItem", "position": 1, "name": "Accueil" if lang == "fr" else "Home", "item": DOMAIN + t["home"]},
+        {"@type": "ListItem", "position": 2, "name": a["short"], "item": DOMAIN + path}]}
+    art = {"@context": "https://schema.org", "@type": "Article", "headline": a["h1"], "description": a["desc"], "image": f"{DOMAIN}/img/{a['img']}.webp",
+           "dateModified": TODAY, "datePublished": "2026-12-29", "inLanguage": lang,
+           "author": {"@type": "Person", "name": "Chine mode d'emploi", "description": "Ancien étudiant à Shanghai" if lang == "fr" else "Former student in Shanghai"},
+           "publisher": {"@type": "Organization", "name": "Chine mode d'emploi", "url": DOMAIN}}
+    schema = [art, crumbs]
+    if a.get("faq"):
+        schema.append({"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [
+            {"@type": "Question", "name": q, "acceptedAnswer": {"@type": "Answer", "text": r}} for q, r in a["faq"]]})
+    import re
+    h2s = re.findall(r'<h2 id="([^"]+)">(.*?)</h2>', a["body"])
+    toc = ""
+    if len(h2s) >= 3:
+        toc = f'<nav class="toc"><strong>{t["toc"]}</strong><ol>' + "".join(f'<li><a href="#{i}">{h}</a></li>' for i, h in h2s) + "</ol></nav>"
+    faq = ""
+    if a.get("faq"):
+        faq = f'<h2 id="faq">{t["faq"]}</h2><div class="faq">' + "".join(f"<details><summary>{esc(q)}</summary><p>{esc(r)}</p></details>" for q, r in a["faq"]) + "</div>"
+    rel = [x for x in all_arts if x["path"] in a.get("related", [])]
+    relh = ""
+    if rel:
+        relh = f'<div class="related"><h2>{t["related"]}</h2><div class="grid">' + "".join(card(x) for x in rel) + "</div></div>"
+    body = expand(a["body"], lang)
+    s = head(lang, a["title"], a["desc"], path, a["img"], pair, schema)
+    s += f'''<div class="hero"><img src="/img/{a["img"]}.webp" alt="{esc(PHOTOS[a["img"]][0])}" width="1200" height="675"><p class="cr">{credit(a["img"], lang)}</p>
+<div class="txt"><div class="wrap"><h1>{esc(a["h1"])}</h1></div></div></div>
+<main class="wrap"><p class="meta">{t["maj"]}</p><p class="lead">{a["lead"]}</p>{toc}{body}{faq}{guide_cta(lang)}{relh}</main>'''
+    s += foot(lang)
+    write(path, s)
+
+def card(a):
+    return f'<a class="card" href="{a["path"]}"><img src="/img/{a["img"]}.webp" alt="{esc(PHOTOS[a["img"]][0])}" loading="lazy" width="1200" height="750"><div><h3>{esc(a["short"])}</h3><p>{esc(a["desc"][:120])}…</p></div></a>'
+
+def home(lang, arts):
+    t = L[lang]
+    if lang == "fr":
+        title = "Chine mode d'emploi : préparer son voyage en Chine (2027)"
+        desc = "Payer avec Alipay, internet sans VPN, visa, trains, hôtels, budget et itinéraires : tout pour préparer un premier voyage en Chine, par un ancien étudiant à Shanghai."
+        h1, sub = "Voyager en Chine sans se perdre", "Payer, se connecter, réserver un train, trouver un hôtel : le mode d'emploi pratique, par un ancien étudiant à Shanghai."
+        sec1, sec2 = "Les indispensables avant de partir", "Organiser ton voyage"
+        intro = "<p class=\"lead\">La Chine est devenue très simple à visiter… à condition d'avoir préparé trois choses avant de partir : <strong>un moyen de payer</strong>, <strong>internet</strong> et <strong>les bonnes applis</strong>. Commence par là.</p>"
+    else:
+        title = "China How-To: plan your trip to China (2027)"
+        desc = "Pay with Alipay, stay online, visa-free entry, trains, hotels and itineraries: a practical guide to your first trip to China, by a former student in Shanghai."
+        h1, sub = "Travel China without the hassle", "Paying, staying online, booking trains, finding hotels: the practical how-to, by a former student in Shanghai."
+        sec1, sec2 = "Sort these out before you go", "Plan your trip"
+        intro = "<p class=\"lead\">China is now easy to visit, as long as you sort out three things before you fly: <strong>a way to pay</strong>, <strong>internet access</strong> and <strong>the right apps</strong>. Start here.</p>"
+    ess = [a for a in arts if a.get("group") == 1]
+    org = [a for a in arts if a.get("group") != 1]
+    pair = "/en/" if lang == "fr" else "/"
+    site = {"@context": "https://schema.org", "@type": "WebSite", "name": "Chine mode d'emploi", "url": DOMAIN + t["home"], "inLanguage": lang}
+    s = head(lang, title, desc, t["home"], "zhaoxing", pair, [site])
+    s += f'''<div class="hero"><img src="/img/zhaoxing.webp" alt="Zhaoxing, Guizhou" width="1200" height="675"><p class="cr">{credit("zhaoxing", lang)}</p>
+<div class="txt"><div class="wrap wide"><h1>{h1}</h1><p>{sub}</p></div></div></div>
+<main class="wrap wide">{intro}<h2>{sec1}</h2><div class="grid">{"".join(card(a) for a in ess)}</div><h2>{sec2}</h2><div class="grid">{"".join(card(a) for a in org)}</div>
+<div class="wrap" style="padding:0">{guide_cta(lang)}</div></main>'''
+    s += foot(lang)
+    write(t["home"], s)
+
+def about(lang):
+    if lang == "fr":
+        path, title = "/a-propos/", "À propos et mentions légales | Chine mode d'emploi"
+        body = f"""<h1>À propos</h1>
+<p>Chine mode d'emploi est un site indépendant écrit par un ancien étudiant à Shanghai, qui a profité de ses années en Chine pour voyager dans une grande partie du pays. Le but : rassembler au même endroit ce qu'il faut régler avant de partir, en français, sans jargon.</p>
+<h2>Site non officiel</h2><p>Ce site n'a aucun lien avec le gouvernement chinois, ses ambassades ou ses centres de visa. Les règles d'entrée et les conditions des applis changent régulièrement : vérifie toujours auprès des sources officielles (ambassade de Chine, <a href="https://www.diplomatie.gouv.fr/fr/conseils-aux-voyageurs/conseils-par-pays-destination/chine/">Conseils aux voyageurs</a>) avant de partir.</p>
+<h2>Comment le site est financé</h2><p>Le site vend un guide PDF (<a href="{GUIDE}">Chine mode d'emploi</a>) et certains liens, notamment vers Trip.com, sont des liens affiliés : si tu réserves via ces liens, le site touche une commission, sans surcoût pour toi. Ça ne change pas les recommandations.</p>
+<h2>Photos</h2><p>Les photos proviennent de Wikimedia Commons, sous licences Creative Commons. L'auteur et la licence sont indiqués sous chaque photo.</p>
+<h2>Mentions légales</h2><p>Éditeur : particulier, publication non professionnelle. Contact via la page du guide sur Gumroad.<br>Hébergement : GitHub Inc., 88 Colin P. Kelly Jr. Street, San Francisco, CA 94107, États-Unis.<br>Ce site n'utilise pas de cookies de suivi.</p>"""
+        img = "bund"
+    else:
+        path, title = "/en/about/", "About | China How-To"
+        body = f"""<h1>About</h1>
+<p>China How-To is an independent site written by a former student in Shanghai who travelled across much of the country. The goal: one place with everything you need to sort out before your trip, in plain English.</p>
+<h2>Not an official site</h2><p>This site has no link to the Chinese government, its embassies or visa centres. Entry rules and app conditions change often: always check official sources before you travel.</p>
+<h2>How the site is funded</h2><p>Some links, including to Trip.com, are affiliate links: if you book through them, the site earns a commission at no extra cost to you. It does not change the recommendations.</p>
+<h2>Photos</h2><p>Photos come from Wikimedia Commons under Creative Commons licences. Author and licence are shown under each photo.</p>
+<p>Hosting: GitHub Inc., 88 Colin P. Kelly Jr. Street, San Francisco, CA 94107, USA. No tracking cookies.</p>"""
+        img = "bund"
+    s = head(lang, title, title, path, img) + f'<main class="wrap" style="padding-top:20px">{body}</main>' + foot(lang)
+    write(path, s)
+
+def main():
+    with open("style.css", "w", encoding="utf-8") as f:
+        f.write(CSS.strip())
+    with open("favicon.svg", "w", encoding="utf-8") as f:
+        f.write('<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64"><rect width="64" height="64" rx="14" fill="#d7263d"/><text x="32" y="45" font-size="38" text-anchor="middle" fill="#fff" font-family="sans-serif">游</text></svg>')
+    pairs = {}
+    for a in FR:
+        if a.get("en"): pairs[a["path"]] = a["en"]; pairs[a["en"]] = a["path"]
+    for a in FR: article_page(a, "fr", FR, pairs.get(a["path"]))
+    for a in EN: article_page(a, "en", EN, pairs.get(a["path"]))
+    home("fr", FR); home("en", EN); about("fr"); about("en")
+    urls = ["/", "/en/", "/a-propos/", "/en/about/"] + [a["path"] for a in FR + EN]
+    with open("sitemap.xml", "w", encoding="utf-8") as f:
+        f.write('<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n' + "".join(f"<url><loc>{DOMAIN}{u}</loc><lastmod>{TODAY}</lastmod></url>\n" for u in urls) + "</urlset>\n")
+    with open("robots.txt", "w") as f:
+        f.write(f"User-agent: *\nAllow: /\n\nSitemap: {DOMAIN}/sitemap.xml\n")
+    s = head("fr", "Page introuvable | Chine mode d'emploi", "Page introuvable", "/404.html", "bund") + '<main class="wrap" style="padding:40px 20px"><h1>Page introuvable</h1><p><a href="/">Retour à l\'accueil</a> · <a href="/en/">English</a></p></main>' + foot("fr")
+    with open("404.html", "w", encoding="utf-8") as f: f.write(s)
+    open(".nojekyll", "w").close()
+    print(len(urls), "pages")
+
+if __name__ == "__main__":
+    main()
