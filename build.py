@@ -114,12 +114,12 @@ figure.big figcaption{text-align:center}
 L = {
  "fr": dict(home="/", lang="fr", other="/en/", other_label="EN", menu=[("Régions","/#regions"),("Payer","/payer-en-chine/"),("Internet","/internet-chine-esim-vpn/"),("Visa","/visa-chine/"),("Trains","/train-chine/"),("Itinéraire","/itineraire-chine-2-semaines/")],
    maj="Mis à jour en "+MAJ_FR, toc="Sommaire", faq="Questions fréquentes", related="À lire aussi", photo="Photo",
-   foot='Chine mode d\'emploi, guide indépendant écrit par un ancien étudiant à Shanghai. Site non officiel, sans lien avec les autorités chinoises. Certains liens sont affiliés : si tu réserves ou achètes via ces liens, le site touche une petite commission, sans surcoût pour toi. <a href="/a-propos/">À propos et mentions légales</a>',
-   cta_t="Le guide complet en PDF", cta_p="22 pages illustrées : paiement, internet, trains, hôtels, budget, 3 itinéraires, 10 spots loin des foules et des cartes en chinois à montrer.", cta_b="Voir le guide · 15 €",
+   foot='Chine mode d\'emploi, guide indépendant écrit par un ancien étudiant à Shanghai. Site non officiel, sans lien avec les autorités chinoises. Certains liens sont affiliés : si tu réserves ou achètes via ces liens, le site touche une petite commission, sans surcoût pour toi. <a href="/a-propos/">À propos et mentions légales</a> · <a href="/a-propos/#confidentialite">Cookies et confidentialité</a>',
+   cta_t="Le guide complet en PDF", cta_p="49 pages illustrées : paiement, internet, 11 régions, 6 itinéraires, décodeur de menu et cartes en chinois à montrer.", cta_b="Voir le guide · 19 €",
    trip_train="Réserver un train sur Trip.com", trip_hotel="Trouver un hôtel sur Trip.com", trip_home="Ouvrir Trip.com", tripbase="https://fr.trip.com"),
  "en": dict(home="/en/", lang="en", other="/", other_label="FR", menu=[("Pay","/en/pay-in-china/"),("Internet","/en/internet-china-esim-vpn/"),("Visa","/en/china-visa-free/"),("Trains","/en/china-train/"),("Itinerary","/en/china-itinerary-2-weeks/")],
    maj="Updated "+MAJ_EN, toc="Contents", faq="FAQ", related="Read next", photo="Photo",
-   foot='China How-To is an independent guide written by a former student in Shanghai. Not an official site, no link to Chinese authorities. Some links are affiliate links: if you book through them, the site earns a small commission at no extra cost to you. <a href="/en/about/">About</a>',
+   foot='China How-To is an independent guide written by a former student in Shanghai. Not an official site, no link to Chinese authorities. Some links are affiliate links: if you book through them, the site earns a small commission at no extra cost to you. <a href="/en/about/">About</a> · <a href="/en/about/#privacy">Privacy</a>',
    cta_t=None, trip_train="Book a train on Trip.com", trip_hotel="Find a hotel on Trip.com", trip_home="Open Trip.com", tripbase="https://www.trip.com"),
 }
 
@@ -200,7 +200,8 @@ def head(lang, title, desc, path, img, alt_path=None, schema=None):
 <link rel="icon" href="/favicon.svg" type="image/svg+xml">
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600&family=Outfit:wght@600;700&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="/style.css">{sch}</head><body>
+<link rel="stylesheet" href="/style.css">{sch}
+<script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-1106922570547405" crossorigin="anonymous"></script></head><body>
 <header class="top"><div class="wrap wide"><a class="logo" href="{t["home"]}"><span>游</span>{logo}</a><nav class="menu">{menu}</nav><a class="lang" href="{other}" hreflang="{"en" if lang=="fr" else "fr"}">{t["other_label"]}</a></div></header>
 '''
 
@@ -304,7 +305,8 @@ def about(lang):
 <h2>Site non officiel</h2><p>Ce site n'a aucun lien avec le gouvernement chinois, ses ambassades ou ses centres de visa. Les règles d'entrée et les conditions des applis changent régulièrement : vérifie toujours auprès des sources officielles (ambassade de Chine, <a href="https://www.diplomatie.gouv.fr/fr/conseils-aux-voyageurs/conseils-par-pays-destination/chine/">Conseils aux voyageurs</a>) avant de partir.</p>
 <h2>Comment le site est financé</h2><p>Certains liens, notamment vers Trip.com, sont des liens affiliés : si tu réserves via ces liens, le site touche une commission, sans surcoût pour toi. Ça ne change pas les recommandations.</p>
 <h2>Photos</h2><p>Les photos proviennent de Wikimedia Commons, sous licences Creative Commons. L'auteur et la licence sont indiqués en bas de chaque page.</p>
-<h2>Mentions légales</h2><p>Éditeur : particulier, publication non professionnelle. Contact via la page du guide sur Gumroad.<br>Hébergement : GitHub Inc., 88 Colin P. Kelly Jr. Street, San Francisco, CA 94107, États-Unis.<br>Ce site n'utilise pas de cookies de suivi.</p>"""
+<h2>Mentions légales</h2><p>Éditeur : particulier, publication non professionnelle. Contact via la page du guide sur Gumroad.<br>Hébergement : GitHub Inc., 88 Colin P. Kelly Jr. Street, San Francisco, CA 94107, États-Unis.<br></p>
+<h2 id="confidentialite">Cookies et publicité</h2><p>Ce site affiche des publicités fournies par Google AdSense. Google et ses partenaires peuvent utiliser des cookies pour diffuser des annonces en fonction de tes visites sur ce site et sur d'autres sites. Lors de ta première visite, une bannière te permet d'accepter ou de refuser ces cookies ; tu peux changer d'avis à tout moment via le lien « Paramètres de confidentialité » proposé par la bannière. Pour en savoir plus ou désactiver la publicité personnalisée : <a href="https://policies.google.com/technologies/ads?hl=fr">règles de Google sur la publicité</a> et <a href="https://adssettings.google.com">paramètres des annonces Google</a>.</p><p>Le site ne collecte lui-même aucune donnée personnelle : pas de compte, pas de formulaire, pas de statistiques de visite.</p>"""
         img = "bund"
     else:
         path, title = "/en/about/", "About | China How-To"
@@ -313,12 +315,15 @@ def about(lang):
 <h2>Not an official site</h2><p>This site has no link to the Chinese government, its embassies or visa centres. Entry rules and app conditions change often: always check official sources before you travel.</p>
 <h2>How the site is funded</h2><p>Some links, including to Trip.com, are affiliate links: if you book through them, the site earns a commission at no extra cost to you. It does not change the recommendations.</p>
 <h2>Photos</h2><p>Photos come from Wikimedia Commons under Creative Commons licences. Author and licence are listed at the bottom of each page.</p>
-<p>Hosting: GitHub Inc., 88 Colin P. Kelly Jr. Street, San Francisco, CA 94107, USA. No tracking cookies.</p>"""
+<p>Hosting: GitHub Inc., 88 Colin P. Kelly Jr. Street, San Francisco, CA 94107, USA. </p>
+<h2 id="privacy">Cookies and advertising</h2><p>This site shows ads served by Google AdSense. Google and its partners may use cookies to serve ads based on your visits to this and other sites. On your first visit, a banner lets you accept or refuse these cookies. Learn more or opt out of personalised ads: <a href="https://policies.google.com/technologies/ads">Google advertising policies</a> and <a href="https://adssettings.google.com">Google ad settings</a>. The site itself collects no personal data.</p>"""
         img = "bund"
     s = head(lang, title, title, path, img) + f'<main class="wrap" style="padding-top:20px">{body}</main>' + foot(lang)
     write(path, s)
 
 def main():
+    with open("ads.txt", "w", encoding="utf-8") as f:
+        f.write("google.com, pub-1106922570547405, DIRECT, f08c47fec0942fa0\n")
     with open("style.css", "w", encoding="utf-8") as f:
         f.write(CSS.strip())
     with open("favicon.svg", "w", encoding="utf-8") as f:
