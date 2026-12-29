@@ -171,8 +171,12 @@ def guide_cta(lang):
     return f'''<aside class="cta"><img src="/img/cover-guide.webp" alt="Couverture du guide Chine mode d'emploi" width="110" height="155" loading="lazy">
 <div><h3>{t["cta_t"]}</h3><p>{t["cta_p"]}</p><a class="btn" href="{GUIDE}" target="_blank">{t["cta_b"]}</a></div></aside>'''
 
+HOLAFLY = "https://holafly.sjv.io/c/8543606/3856277/24764"
+
 def expand(body, lang):
     body = body.replace("[[GUIDE]]", guide_cta(lang))
+    lab = "Voir les eSIM Holafly pour la Chine" if lang == "fr" else "See Holafly eSIMs for China"
+    body = body.replace("[[HOLAFLY]]", f'<div class="aff"><a class="btn alt" href="{HOLAFLY}" rel="sponsored nofollow" target="_blank">{lab}</a></div>')
     for k in ("train", "hotel", "home"):
         body = body.replace(f"[[TRIP_{k.upper()}]]", f'<div class="aff">{trip(k, lang)}</div>')
     import re
@@ -304,7 +308,7 @@ def about(lang):
         body = f"""<h1>À propos</h1>
 <p>Chine mode d'emploi est un site indépendant écrit par un ancien étudiant à Shanghai, qui a profité de ses années en Chine pour voyager dans une grande partie du pays. Le but : rassembler au même endroit ce qu'il faut régler avant de partir, en français, sans jargon.</p>
 <h2>Site non officiel</h2><p>Ce site n'a aucun lien avec le gouvernement chinois, ses ambassades ou ses centres de visa. Les règles d'entrée et les conditions des applis changent régulièrement : vérifie toujours auprès des sources officielles (ambassade de Chine, <a href="https://www.diplomatie.gouv.fr/fr/conseils-aux-voyageurs/conseils-par-pays-destination/chine/">Conseils aux voyageurs</a>) avant de partir.</p>
-<h2>Comment le site est financé</h2><p>Certains liens, notamment vers Trip.com, sont des liens affiliés : si tu réserves via ces liens, le site touche une commission, sans surcoût pour toi. Ça ne change pas les recommandations.</p>
+<h2>Comment le site est financé</h2><p>Certains liens, notamment vers Trip.com et Holafly, sont des liens affiliés : si tu réserves via ces liens, le site touche une commission, sans surcoût pour toi. Ça ne change pas les recommandations.</p>
 <h2>Photos</h2><p>Les photos proviennent de Wikimedia Commons, sous licences Creative Commons. L'auteur et la licence sont indiqués en bas de chaque page.</p>
 <h2>Mentions légales</h2><p>Éditeur : particulier, publication non professionnelle. Contact via la page du guide sur Gumroad.<br>Hébergement : GitHub Inc., 88 Colin P. Kelly Jr. Street, San Francisco, CA 94107, États-Unis.<br></p>
 <h2 id="confidentialite">Cookies et publicité</h2><p>Ce site affiche des publicités fournies par Google AdSense. Google et ses partenaires peuvent utiliser des cookies pour diffuser des annonces en fonction de tes visites sur ce site et sur d'autres sites. Lors de ta première visite, une bannière te permet d'accepter ou de refuser ces cookies ; tu peux changer d'avis à tout moment via le lien « Paramètres de confidentialité » proposé par la bannière. Pour en savoir plus ou désactiver la publicité personnalisée : <a href="https://policies.google.com/technologies/ads?hl=fr">règles de Google sur la publicité</a> et <a href="https://adssettings.google.com">paramètres des annonces Google</a>.</p><p>Le site ne collecte lui-même aucune donnée personnelle : pas de compte, pas de formulaire. Il compte les visites de façon anonyme avec <a href="https://www.goatcounter.com">GoatCounter</a>, sans cookie ni suivi d'une visite à l'autre.</p>"""
@@ -314,7 +318,7 @@ def about(lang):
         body = f"""<h1>About</h1>
 <p>China How-To is an independent site written by a former student in Shanghai who travelled across much of the country. The goal: one place with everything you need to sort out before your trip, in plain English.</p>
 <h2>Not an official site</h2><p>This site has no link to the Chinese government, its embassies or visa centres. Entry rules and app conditions change often: always check official sources before you travel.</p>
-<h2>How the site is funded</h2><p>Some links, including to Trip.com, are affiliate links: if you book through them, the site earns a commission at no extra cost to you. It does not change the recommendations.</p>
+<h2>How the site is funded</h2><p>Some links, including to Trip.com and Holafly, are affiliate links: if you book through them, the site earns a commission at no extra cost to you. It does not change the recommendations.</p>
 <h2>Photos</h2><p>Photos come from Wikimedia Commons under Creative Commons licences. Author and licence are listed at the bottom of each page.</p>
 <p>Hosting: GitHub Inc., 88 Colin P. Kelly Jr. Street, San Francisco, CA 94107, USA. </p>
 <h2 id="privacy">Cookies and advertising</h2><p>This site shows ads served by Google AdSense. Google and its partners may use cookies to serve ads based on your visits to this and other sites. On your first visit, a banner lets you accept or refuse these cookies. Learn more or opt out of personalised ads: <a href="https://policies.google.com/technologies/ads">Google advertising policies</a> and <a href="https://adssettings.google.com">Google ad settings</a>. The site itself collects no personal data; visits are counted anonymously with <a href="https://www.goatcounter.com">GoatCounter</a>, without cookies.</p>"""

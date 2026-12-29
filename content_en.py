@@ -59,6 +59,8 @@ body="""
 <li>Turn it on when you land, with data roaming enabled.</li>
 </ul>
 <p><strong>How much data?</strong> 10 to 20 GB for two weeks covers maps, apps, messages and photos.</p>
+<div class="box"><p><strong>Which one?</strong> For a first trip I recommend <strong>Holafly</strong>: unlimited data plans (no counting GB), two-minute QR code setup and 24/7 support.</p></div>
+[[HOLAFLY]]
 <h2 id="vpn">What about a VPN?</h2>
 <p>A VPN mostly matters on <strong>Wi-Fi</strong> (hotels, cafés), where you are on the Chinese network and everything is blocked. Install it before you go: VPN websites are blocked in China. The one I used while living in China was <strong>LetsVPN</strong>, downloaded from its official site.</p>
 <div class="box warn"><p>Free VPNs almost never work in China, and even good ones drop sometimes. Use the eSIM as your base and the VPN as backup.</p></div>
