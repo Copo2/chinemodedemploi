@@ -59,7 +59,7 @@ footer{background:var(--deep);color:#cfe7df;font-size:14px;margin-top:50px;paddi
 .spot{position:relative;margin:46px 0 0;padding-top:6px}
 .spot .num{font-family:Outfit,sans-serif;font-size:54px;font-weight:700;color:var(--red);line-height:1;opacity:.9}
 .spot h3{font-size:27px;margin:4px 0 2px}.spot .where{margin:0 0 14px;color:var(--mute);font-size:14px;text-transform:uppercase;letter-spacing:.05em}
-figure.big{margin:0 calc(50% - min(48vw,520px)) 16px}figure.big img{border-radius:14px;aspect-ratio:3/2}
+figure.big{margin:0 calc(50% - min(48vw,520px)) 16px}figure.big img{border-radius:14px;aspect-ratio:16/9;width:100%;height:auto;object-fit:cover;max-height:560px}
 figure.big figcaption{text-align:center}
 .chips{list-style:none;padding:0;margin:0 0 14px;display:flex;flex-wrap:wrap;gap:8px}
 .chips li{background:var(--mint);border-radius:10px;padding:6px 12px;font-size:14px}.chips span{display:block;font-size:11px;text-transform:uppercase;letter-spacing:.05em;color:var(--jade);font-weight:600}

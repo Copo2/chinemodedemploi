@@ -78,7 +78,7 @@ spots=[
   tags=[("Accès", "Bus depuis la gare de Huangshan Nord (1 h)"), ("Durée", "1 nuit"), ("Quand", "Printemps et automne")],
   text=["Deux villages anciens classés à l'Unesco, avec leurs demeures de riches marchands, leurs portes sculptées et leurs ruelles de pierre. Hongcun est construit autour d'un lac et d'un étang en demi-lune où se reflètent les maisons.",
         "Ils sont faciles à combiner avec une randonnée au Huangshan, la montagne jaune, à moins d'une heure de route."]),
- dict(name="Moganshan", where="Zhejiang, à 1 h de Hangzhou", img="moganshan", cap="Les forêts de bambous de Moganshan",
+ dict(name="Moganshan", where="Zhejiang, à 1 h de Hangzhou", img=None, cap="Les forêts de bambous de Moganshan",
   tags=[("Accès", "Train jusqu'à Deqing, puis taxi"), ("Durée", "1 à 2 nuits"), ("Quand", "Printemps à automne")],
   text=["Des collines couvertes de forêts de bambous, d'anciennes villas des années 1920 construites par des expatriés, et aujourd'hui des maisons d'hôtes et des hôtels de charme.",
         "C'est l'endroit idéal pour une pause au vert entre Shanghai et Hangzhou : randonnée, vélo, thé et calme."]),
@@ -122,7 +122,7 @@ spots=[
   text=["Chaozhou a gardé une vieille ville vivante, avec ses ruelles, ses temples et le pont Guangji, un pont flottant de bateaux et de pierre sur la rivière Han.",
         "Mais on y vient surtout pour manger : le hotpot de bœuf de Chaoshan, les raviolis, les desserts et le thé gongfu, servi en minuscules tasses partout dans la ville."],
   tip="Le hotpot de bœuf se mange tôt : les meilleurs morceaux sont servis frais du jour."),
- dict(name="Xiapu", where="Fujian, au nord de Fuzhou", img="xiapu", cap="Xiapu et ses vasières",
+ dict(name="Xiapu", where="Fujian, au nord de Fuzhou", img="xiapu", cap="La baie de Xiapu au coucher du soleil",
   tags=[("Accès", "TGV jusqu'à Xiapu, puis voiture avec chauffeur"), ("Durée", "2 jours"), ("Quand", "Printemps et automne")],
   text=["Les vasières de Xiapu, couvertes de perches de bambou, de filets et de parcs à algues, forment des motifs incroyables à marée basse. C'est un spot très connu des photographes chinois.",
         "Les meilleurs moments sont le lever et le coucher du soleil, quand la lumière rasante fait briller l'eau entre les perches."],
@@ -179,7 +179,7 @@ faq=[("Quand voir les rizières de Longji ?", "En mai-juin quand elles sont en e
 related=["/regions/yunnan/", "/regions/fujian-et-guangdong/", "/chine-hors-des-sentiers-battus/"]),
 
 # =====================================================================================
-dict(path="/regions/yunnan/", group=3, img="shaxi", short="Yunnan",
+dict(path="/regions/yunnan/", group=3, img="yuanyang", short="Yunnan",
 title="Yunnan hors des sentiers battus : Shaxi, Nuodeng, Yuanyang",
 h1="Yunnan : la province des villages et des montagnes",
 desc="Que voir au Yunnan au-delà de Dali et Lijiang : le village de Shaxi, la gorge du Saut du Tigre, les rizières de Yuanyang, la vieille ville de Jianshui et le village de sel de Nuodeng.",

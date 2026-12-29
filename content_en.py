@@ -153,7 +153,7 @@ body="""
 faq=[("Is two weeks enough for China?", "For a first trip, yes: Beijing, Xi'an, Chengdu or Guilin, and Shanghai."),
      ("Do I need a tour agency?", "No. With trains, Alipay and Trip.com, China is very doable independently.")]),
 
-dict(path="/en/china-off-the-beaten-path/", group=2, img="shaxi", short="China off the beaten path",
+dict(path="/en/china-off-the-beaten-path/", group=2, img="tagong", short="China off the beaten path",
 title="China Off the Beaten Path: 10 Places Without the Crowds",
 h1="China off the beaten path: 10 places without the crowds",
 desc="Shaxi instead of Lijiang, Jinshanling instead of Badaling, Xingping instead of Yangshuo: 10 quieter alternatives to China's overcrowded sights.",

@@ -416,7 +416,7 @@ faq=[("La Chine est-elle dangereuse pour les touristes ?", "Non, c'est l'un des 
      ("Peut-on voyager seule en Chine en tant que femme ?", "Oui, la Chine est réputée très sûre, y compris la nuit dans les grandes villes. Les précautions habituelles suffisent.")]),
 
 # ---------------------------------------------------------------- HORS SENTIERS
-dict(path="/chine-hors-des-sentiers-battus/", en="/en/china-off-the-beaten-path/", group=2, img="shaxi", short="La Chine hors des sentiers battus",
+dict(path="/chine-hors-des-sentiers-battus/", en="/en/china-off-the-beaten-path/", group=2, img="tagong", short="La Chine hors des sentiers battus",
 title="Chine hors des sentiers battus : 10 lieux loin des foules",
 h1="La Chine hors des sentiers battus : 10 lieux sans la foule",
 desc="Shaxi plutôt que Lijiang, Jinshanling plutôt que Badaling, Xingping plutôt que Yangshuo : 10 alternatives calmes aux sites saturés de Chine, avec comment y aller.",
