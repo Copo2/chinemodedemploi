@@ -11,7 +11,7 @@ lead="Pékin concentre les monuments les plus célèbres du pays. Mais à quelqu
 brief=[("Meilleure saison", "Avril-mai et septembre-octobre"), ("Durée conseillée", "7 à 10 jours"), ("Porte d'entrée", "Pékin (vols directs depuis Paris)"), ("Pour qui", "Histoire, architecture, randonnée sur la Muraille")],
 classics=[("La Cité interdite", "forbidden", "Le palais des empereurs Ming et Qing. Réservation en ligne obligatoire avec ton passeport, plusieurs jours à l'avance en haute saison."),
           ("Le Temple du Ciel", "templeheaven", "Viens tôt le matin : le parc est rempli de retraités qui dansent, chantent et font du tai-chi."),
-          ("Les hutongs", None, "Les ruelles traditionnelles autour de Houhai et Gulou, à explorer à vélo ou à pied, avec leurs cours carrées et leurs petits restos.")],
+          ("Les hutongs", "hutong", "Les ruelles traditionnelles autour de Houhai et Gulou, à explorer à vélo ou à pied, avec leurs cours carrées et leurs petits restos.")],
 spots=[
  dict(name="La Grande Muraille à Jinshanling", where="Hebei, à 2 h 30 de Pékin", img="jinshanling", cap="La Muraille serpente sur les crêtes à Jinshanling",
   tags=[("Accès", "Bus direct ou voiture avec chauffeur depuis Pékin"), ("Durée", "1 journée"), ("Quand", "Printemps et automne, en semaine")],
@@ -99,8 +99,8 @@ desc="Que voir dans le Fujian et le Guangdong : les tulou hakka, le port ancien 
 lead="Le Sud-Est est souvent réduit à Hong Kong et à Canton. Pourtant, entre les forteresses rondes des Hakka, l'ancien port de la route de la soie maritime, les tours mi-chinoises mi-européennes et l'une des meilleures cuisines du pays, c'est l'une des régions les plus surprenantes de Chine.",
 brief=[("Meilleure saison", "Octobre à avril"), ("Durée conseillée", "7 à 10 jours"), ("Porte d'entrée", "Hong Kong, Canton ou Xiamen"), ("Pour qui", "Architecture, gastronomie, curieux")],
 classics=[("Xiamen et Gulangyu", "gulangyu", "Une île piétonne aux villas coloniales, à 10 minutes de ferry de Xiamen. Très fréquentée le week-end."),
-          ("Canton (Guangzhou)", None, "La capitale de la cuisine cantonaise : dim sum, rôtisseries et marchés."),
-          ("Hong Kong", None, "Une porte d'entrée pratique, avec des TGV directs vers Canton et Shenzhen.")],
+          ("Canton (Guangzhou)", "canton", "La capitale de la cuisine cantonaise : dim sum, rôtisseries et marchés."),
+          ("Hong Kong", "hongkong", "Une porte d'entrée pratique, avec des TGV directs vers Canton et Shenzhen.")],
 spots=[
  dict(name="Les tulou du Fujian", where="Yongding et Nanjing, à 2-3 h de Xiamen", img="tulou", cap="Le groupe de tulou de Tianluokeng",
   tags=[("Accès", "Bus ou voiture depuis Xiamen, ou TGV jusqu'à Nanjing"), ("Durée", "1 à 2 nuits"), ("Quand", "Toute l'année, hors vacances chinoises")],
@@ -205,7 +205,7 @@ spots=[
   text=["Les Hani sculptent ces montagnes depuis plus de 1 000 ans : des milliers de terrasses descendent jusqu'au fond des vallées, classées au patrimoine mondial de l'Unesco.",
         "En hiver, quand elles sont remplies d'eau, elles reflètent le ciel. Au lever et au coucher du soleil, les couleurs changent minute par minute. Les points de vue de Duoyishu (lever) et Bada (coucher) sont les plus célèbres."],
   tip="Le brouillard est fréquent : prévois au moins deux levers de soleil pour avoir une chance."),
- dict(name="Jianshui", where="Sud du Yunnan, sur la route de Yuanyang", img="jianshui", cap="Jianshui",
+ dict(name="Jianshui", where="Sud du Yunnan, sur la route de Yuanyang", img="jianshui", cap="Le temple de Confucius de Jianshui",
   tags=[("Accès", "TGV depuis Kunming (environ 1 h 30)"), ("Durée", "1 à 2 jours"), ("Quand", "Toute l'année")],
   text=["Une vieille ville vivante, loin des circuits classiques, avec l'un des plus grands temples de Confucius de Chine, des demeures familiales immenses comme la résidence Zhu, et des puits anciens où les habitants viennent encore chercher l'eau.",
         "Spécialité locale : le tofu grillé, que l'on mange autour de petits barbecues dans la rue, et les poteries de terre violette."]),
