@@ -201,7 +201,8 @@ def head(lang, title, desc, path, img, alt_path=None, schema=None):
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600&family=Outfit:wght@600;700&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="/style.css">{sch}
-<script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-1106922570547405" crossorigin="anonymous"></script></head><body>
+<script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-1106922570547405" crossorigin="anonymous"></script>
+<script data-goatcounter="https://copo2.goatcounter.com/count" async src="//gc.zgo.at/count.js"></script></head><body>
 <header class="top"><div class="wrap wide"><a class="logo" href="{t["home"]}"><span>游</span>{logo}</a><nav class="menu">{menu}</nav><a class="lang" href="{other}" hreflang="{"en" if lang=="fr" else "fr"}">{t["other_label"]}</a></div></header>
 '''
 
@@ -306,7 +307,7 @@ def about(lang):
 <h2>Comment le site est financé</h2><p>Certains liens, notamment vers Trip.com, sont des liens affiliés : si tu réserves via ces liens, le site touche une commission, sans surcoût pour toi. Ça ne change pas les recommandations.</p>
 <h2>Photos</h2><p>Les photos proviennent de Wikimedia Commons, sous licences Creative Commons. L'auteur et la licence sont indiqués en bas de chaque page.</p>
 <h2>Mentions légales</h2><p>Éditeur : particulier, publication non professionnelle. Contact via la page du guide sur Gumroad.<br>Hébergement : GitHub Inc., 88 Colin P. Kelly Jr. Street, San Francisco, CA 94107, États-Unis.<br></p>
-<h2 id="confidentialite">Cookies et publicité</h2><p>Ce site affiche des publicités fournies par Google AdSense. Google et ses partenaires peuvent utiliser des cookies pour diffuser des annonces en fonction de tes visites sur ce site et sur d'autres sites. Lors de ta première visite, une bannière te permet d'accepter ou de refuser ces cookies ; tu peux changer d'avis à tout moment via le lien « Paramètres de confidentialité » proposé par la bannière. Pour en savoir plus ou désactiver la publicité personnalisée : <a href="https://policies.google.com/technologies/ads?hl=fr">règles de Google sur la publicité</a> et <a href="https://adssettings.google.com">paramètres des annonces Google</a>.</p><p>Le site ne collecte lui-même aucune donnée personnelle : pas de compte, pas de formulaire, pas de statistiques de visite.</p>"""
+<h2 id="confidentialite">Cookies et publicité</h2><p>Ce site affiche des publicités fournies par Google AdSense. Google et ses partenaires peuvent utiliser des cookies pour diffuser des annonces en fonction de tes visites sur ce site et sur d'autres sites. Lors de ta première visite, une bannière te permet d'accepter ou de refuser ces cookies ; tu peux changer d'avis à tout moment via le lien « Paramètres de confidentialité » proposé par la bannière. Pour en savoir plus ou désactiver la publicité personnalisée : <a href="https://policies.google.com/technologies/ads?hl=fr">règles de Google sur la publicité</a> et <a href="https://adssettings.google.com">paramètres des annonces Google</a>.</p><p>Le site ne collecte lui-même aucune donnée personnelle : pas de compte, pas de formulaire. Il compte les visites de façon anonyme avec <a href="https://www.goatcounter.com">GoatCounter</a>, sans cookie ni suivi d'une visite à l'autre.</p>"""
         img = "bund"
     else:
         path, title = "/en/about/", "About | China How-To"
@@ -316,7 +317,7 @@ def about(lang):
 <h2>How the site is funded</h2><p>Some links, including to Trip.com, are affiliate links: if you book through them, the site earns a commission at no extra cost to you. It does not change the recommendations.</p>
 <h2>Photos</h2><p>Photos come from Wikimedia Commons under Creative Commons licences. Author and licence are listed at the bottom of each page.</p>
 <p>Hosting: GitHub Inc., 88 Colin P. Kelly Jr. Street, San Francisco, CA 94107, USA. </p>
-<h2 id="privacy">Cookies and advertising</h2><p>This site shows ads served by Google AdSense. Google and its partners may use cookies to serve ads based on your visits to this and other sites. On your first visit, a banner lets you accept or refuse these cookies. Learn more or opt out of personalised ads: <a href="https://policies.google.com/technologies/ads">Google advertising policies</a> and <a href="https://adssettings.google.com">Google ad settings</a>. The site itself collects no personal data.</p>"""
+<h2 id="privacy">Cookies and advertising</h2><p>This site shows ads served by Google AdSense. Google and its partners may use cookies to serve ads based on your visits to this and other sites. On your first visit, a banner lets you accept or refuse these cookies. Learn more or opt out of personalised ads: <a href="https://policies.google.com/technologies/ads">Google advertising policies</a> and <a href="https://adssettings.google.com">Google ad settings</a>. The site itself collects no personal data; visits are counted anonymously with <a href="https://www.goatcounter.com">GoatCounter</a>, without cookies.</p>"""
         img = "bund"
     s = head(lang, title, title, path, img) + f'<main class="wrap" style="padding-top:20px">{body}</main>' + foot(lang)
     write(path, s)
