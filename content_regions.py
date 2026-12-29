@@ -1,156 +1,264 @@
-# Pages « par région » : les classiques en bref, puis des endroits qui changent.
+# Pages « par région », mise en page blog. Données structurées, rendues par build.region_body().
+# img = clé de photo (PHOTOS dans build.py ou photos.json) ; None = pas de photo.
+
 ARTICLES = [
+# =====================================================================================
 dict(path="/regions/pekin-et-le-nord/", group=3, img="jinshanling", short="Pékin et le Nord",
 title="Que faire autour de Pékin : la Chine du Nord hors des classiques",
 h1="Pékin et le Nord : au-delà de la Cité interdite",
-desc="Que voir dans le Nord de la Chine : les classiques de Pékin, puis la Grande Muraille sauvage de Jinshanling, la ville fortifiée de Pingyao, les grottes de Yungang et le monastère suspendu.",
-lead="Pékin concentre les monuments les plus célèbres du pays. Mais à quelques heures de train, le Nord cache des villes fortifiées intactes, des grottes bouddhiques et des tronçons de Muraille presque déserts.",
-related=["/regions/shanghai-et-l-est/", "/itineraire-chine-2-semaines/", "/train-chine/"],
-body="""
-<h2 id="classiques">Les classiques, en bref</h2>
-<p>La Cité interdite (réservation en ligne obligatoire avec ton passeport), le Temple du Ciel tôt le matin, quand les retraités y font leur tai-chi, le Palais d'été et les hutongs autour de Houhai. Compte 3 à 4 jours.</p>
-<h2 id="differents">Les endroits qui changent</h2>
-<h3>La Grande Muraille à Jinshanling</h3>
-<p>À environ 2 h 30 de Pékin, une section en partie restaurée qui serpente sur les crêtes, avec des dizaines de tours de guet. En semaine, tu peux marcher une heure sans croiser personne. Bien plus impressionnant que Badaling, saturé de groupes.</p>
-[[IMG jinshanling|La Grande Muraille à Jinshanling]]
-<h3>Pingyao (Shanxi)</h3>
-<p>Une ville entière entourée de remparts du XIVe siècle, classée à l'Unesco, avec ses anciennes banques, ses cours carrées et ses maisons transformées en hôtels traditionnels. Accessible en TGV depuis Pékin (environ 4 h) ou depuis Xi'an. Dors sur place pour profiter des remparts le soir.</p>
-<h3>Datong : grottes de Yungang et monastère suspendu</h3>
-<p>Les grottes de Yungang abritent des milliers de bouddhas sculptés dans la falaise il y a 1 500 ans. Non loin, le monastère Xuankong est littéralement accroché à une paroi rocheuse. Datong est à environ 2 h de TGV de Pékin.</p>
-<h3>Chengde (Hebei)</h3>
-<p>L'ancienne résidence d'été des empereurs Qing : un immense parc, des lacs et des temples inspirés du Tibet. Environ 1 h de TGV depuis Pékin, et beaucoup moins de monde qu'au Palais d'été.</p>
-<h2 id="combiner">Comment combiner</h2>
-<p>Pékin (3 jours), puis Datong (1 jour), Pingyao (2 jours) et Xi'an : un très bel axe en train, avant de redescendre vers le Sud.</p>
-""",
-faq=[("Quelle section de la Grande Muraille choisir ?", "Mutianyu pour un bon compromis facile d'accès, Jinshanling pour la plus belle randonnée, et évite Badaling si tu n'aimes pas la foule.")]),
+desc="Que voir dans le Nord de la Chine : les classiques de Pékin, puis la Grande Muraille sauvage de Jinshanling, la ville fortifiée de Pingyao, les grottes de Yungang, le monastère suspendu et Chengde.",
+lead="Pékin concentre les monuments les plus célèbres du pays. Mais à quelques heures de TGV, le Nord cache des villes fortifiées intactes, des bouddhas sculptés dans la falaise et des tronçons de Muraille presque déserts. C'est la Chine impériale, en version beaucoup plus calme.",
+brief=[("Meilleure saison", "Avril-mai et septembre-octobre"), ("Durée conseillée", "7 à 10 jours"), ("Porte d'entrée", "Pékin (vols directs depuis Paris)"), ("Pour qui", "Histoire, architecture, randonnée sur la Muraille")],
+classics=[("La Cité interdite", "forbidden", "Le palais des empereurs Ming et Qing. Réservation en ligne obligatoire avec ton passeport, plusieurs jours à l'avance en haute saison."),
+          ("Le Temple du Ciel", "templeheaven", "Viens tôt le matin : le parc est rempli de retraités qui dansent, chantent et font du tai-chi."),
+          ("Les hutongs", None, "Les ruelles traditionnelles autour de Houhai et Gulou, à explorer à vélo ou à pied, avec leurs cours carrées et leurs petits restos.")],
+spots=[
+ dict(name="La Grande Muraille à Jinshanling", where="Hebei, à 2 h 30 de Pékin", img="jinshanling", cap="La Muraille serpente sur les crêtes à Jinshanling",
+  tags=[("Accès", "Bus direct ou voiture avec chauffeur depuis Pékin"), ("Durée", "1 journée"), ("Quand", "Printemps et automne, en semaine")],
+  text=["Oublie Badaling et ses foules : à Jinshanling, la Muraille ondule sur des kilomètres de crêtes, ponctuée de dizaines de tours de guet. Une partie est restaurée, une autre est restée sauvage, avec des marches effondrées et des herbes qui poussent entre les pierres.",
+        "La randonnée classique suit la Muraille d'est en ouest sur 5 à 10 km, avec des montées raides et des vues à couper le souffle. En semaine, il n'est pas rare de marcher une heure sans croiser personne.",
+        "Pour les photographes, le lever et le coucher du soleil sont magiques : certains dorment dans un village au pied de la Muraille pour être les premiers en haut."],
+  tip="Prends de bonnes chaussures et beaucoup d'eau : il n'y a presque rien à acheter sur la Muraille."),
+ dict(name="Pingyao", where="Shanxi, à 4 h de TGV de Pékin", img="pingyao", cap="Une rue de la vieille ville de Pingyao",
+  tags=[("Accès", "TGV jusqu'à Pingyao Gucheng, puis 15 min en taxi"), ("Durée", "1 à 2 nuits"), ("Quand", "Toute l'année, magique en hiver")],
+  text=["Pingyao est l'une des rares villes chinoises dont les remparts du XIVe siècle sont entièrement intacts : 6 km de murailles qu'on peut parcourir à pied, avec vue sur les toits gris de la vieille ville.",
+        "À l'intérieur, les rues sont bordées d'anciennes banques (Pingyao était la capitale financière de la Chine au XIXe siècle), de temples et de maisons à cours carrées. Beaucoup ont été transformées en hôtels traditionnels où l'on dort sur des kang, ces lits en brique chauffés par en dessous.",
+        "La journée, la ville est animée ; le soir, quand les lanternes s'allument et que les groupes repartent, l'ambiance devient hors du temps."],
+  tip="Un billet combiné (valable 3 jours) donne accès aux remparts et à la plupart des sites de la vieille ville."),
+ dict(name="Les grottes de Yungang", where="Datong, Shanxi", img="yungang", cap="Les bouddhas géants de Yungang",
+  tags=[("Accès", "TGV Pékin-Datong (environ 2 h), puis bus ou taxi"), ("Durée", "Une demi-journée"), ("Quand", "Avril à octobre")],
+  text=["Il y a 1 500 ans, des sculpteurs ont creusé plus de 250 grottes dans une falaise de grès et y ont taillé 51 000 statues de Bouddha, dont certaines mesurent plus de 15 mètres.",
+        "Classées à l'Unesco, les grottes de Yungang sont aussi impressionnantes que celles de Longmen ou de Dunhuang, mais beaucoup moins connues des voyageurs occidentaux."],
+  tip="Combine avec le monastère suspendu dans la même journée en louant une voiture avec chauffeur à Datong."),
+ dict(name="Le monastère suspendu (Xuankong Si)", where="Près de Datong, Shanxi", img="xuankong", cap="Le monastère Xuankong, accroché à la falaise",
+  tags=[("Accès", "1 h 30 de route depuis Datong"), ("Durée", "2 heures"), ("Quand", "Tôt le matin pour éviter les groupes")],
+  text=["Accroché à flanc de falaise à 50 mètres du sol depuis plus de 1 400 ans, le monastère Xuankong tient sur de fines poutres de bois enfoncées dans la roche. Il est l'un des rares temples à réunir bouddhisme, taoïsme et confucianisme.",
+        "On circule sur des passerelles étroites entre les petites salles de prière : sensations garanties pour ceux qui ont le vertige."],
+  tip="Le nombre de visiteurs est limité : réserve ton billet en ligne la veille."),
+ dict(name="Chengde", where="Hebei, à 1 h de TGV de Pékin", img="chengde", cap="Le Putuo Zongcheng, le « petit Potala » de Chengde",
+  tags=[("Accès", "TGV depuis Pékin"), ("Durée", "1 à 2 jours"), ("Quand", "Été et début d'automne")],
+  text=["Chengde était la résidence d'été des empereurs Qing, qui y fuyaient la chaleur de Pékin. Le domaine impérial est immense : lacs, pavillons, forêts et prairies où l'on chassait autrefois.",
+        "Autour, les empereurs ont fait bâtir huit temples, dont une réplique du Potala de Lhassa. C'est un aperçu étonnant de l'architecture tibétaine, sans quitter les environs de Pékin."]),
+],
+route=[("Pékin", "3 jours", "Cité interdite, Temple du Ciel, hutongs, et une journée sur la Muraille à Jinshanling."),
+       ("Datong", "1 à 2 jours", "Grottes de Yungang et monastère suspendu."),
+       ("Pingyao", "2 jours", "Les remparts, les anciennes banques et une nuit dans une maison à cour."),
+       ("Xi'an", "2 à 3 jours", "L'armée de terre cuite, puis continuation vers le Sud.")],
+faq=[("Quelle section de la Grande Muraille choisir ?", "Mutianyu pour un bon compromis facile d'accès, Jinshanling pour la plus belle randonnée, et évite Badaling si tu n'aimes pas la foule."),
+     ("Fait-il très froid à Pékin en hiver ?", "Oui, souvent -5 à -10 °C, mais le ciel est sec et ensoleillé, les sites sont vides et Pingyao sous la neige est superbe.")],
+related=["/regions/shanghai-et-l-est/", "/itineraire-chine-2-semaines/", "/train-chine/"]),
 
+# =====================================================================================
 dict(path="/regions/shanghai-et-l-est/", group=3, img="xitang", short="Shanghai et l'Est",
 title="Autour de Shanghai : villages d'eau, montagnes et villages anciens",
 h1="Shanghai et l'Est : villages d'eau et montagnes secrètes",
-desc="Que faire autour de Shanghai au-delà de Suzhou et Hangzhou : le village d'eau de Xitang, les montagnes de Sanqingshan, les villages anciens de Wuyuan, Hongcun et les bambous de Moganshan.",
-lead="Shanghai, Suzhou et Hangzhou forment le trio classique. Mais l'Est de la Chine, c'est aussi des villages Ming au milieu des rizières, des montagnes de granit et des collines de bambous, à quelques heures de train.",
-related=["/shanghai-que-faire/", "/regions/pekin-et-le-nord/", "/chine-hors-des-sentiers-battus/"],
-body="""
-<h2 id="classiques">Les classiques, en bref</h2>
-<p>Shanghai (le Bund, la concession française), les jardins de Suzhou (30 minutes de TGV) et le lac de l'Ouest à Hangzhou (1 h). Voir aussi <a href="/shanghai-que-faire/">que faire à Shanghai</a>.</p>
-<h2 id="differents">Les endroits qui changent</h2>
-<h3>Xitang (Zhejiang)</h3>
-<p>Un village d'eau habité, avec de longues galeries couvertes le long des canaux. Va-s-y en semaine et reste dormir : le soir, les lanternes s'allument et les groupes sont partis.</p>
-[[IMG xitang|Xitang au bord de ses canaux]]
-<h3>Sanqingshan (Jiangxi)</h3>
-<p>Des pitons de granit aux formes étranges, des forêts de pins et des passerelles accrochées à la falaise. Le même genre de paysage que Huangshan, avec nettement moins de monde.</p>
-[[IMG sanqingshan|Les pics de Sanqingshan]]
-<h3>Wuyuan (Jiangxi)</h3>
-<p>Des dizaines de villages aux maisons blanches et toits noirs, au milieu des rizières et des champs de colza. Le spectacle est au sommet en mars et avril, quand le colza est en fleur.</p>
-<h3>Hongcun et Xidi (Anhui)</h3>
-<p>Deux villages anciens classés à l'Unesco, avec leurs maisons de marchands, leurs bassins et leurs ruelles de pierre. Faciles à combiner avec Huangshan.</p>
-<h3>Moganshan (Zhejiang)</h3>
-<p>Des collines couvertes de bambous, d'anciennes villas des années 1920 et des maisons d'hôtes, à environ 1 h de Hangzhou. Idéal pour couper avec la ville.</p>
-<h2 id="combiner">Comment combiner</h2>
-<p>Shanghai → Hangzhou → Huangshan (Hongcun) → Wuyuan → Sanqingshan : une boucle d'une semaine, en train et en bus.</p>
-""",
-faq=[("Quel village d'eau choisir près de Shanghai ?", "Zhujiajiao est accessible en métro, Xitang est plus beau et plus vivant le soir, surtout en semaine.")]),
+desc="Que faire autour de Shanghai au-delà de Suzhou et Hangzhou : le village d'eau de Xitang, les montagnes de Sanqingshan, les villages de Wuyuan, Hongcun et les bambous de Moganshan.",
+lead="Shanghai, Suzhou et Hangzhou forment le trio classique de l'Est. Mais à deux ou trois heures de train, la région cache des villages Ming posés au milieu des rizières, des montagnes de granit noyées dans la brume et des collines entières couvertes de bambous.",
+brief=[("Meilleure saison", "Mars-mai et octobre-novembre"), ("Durée conseillée", "7 à 10 jours"), ("Porte d'entrée", "Shanghai"), ("Pour qui", "Villages anciens, photo, randonnée facile")],
+classics=[("Shanghai", "bund", "Le Bund, l'ancienne concession française et les gratte-ciel de Pudong. Voir notre page sur Shanghai."),
+          ("Les jardins de Suzhou", "suzhou", "Des jardins classiques classés à l'Unesco, à 30 minutes de TGV de Shanghai."),
+          ("Le lac de l'Ouest à Hangzhou", "westlake", "Un lac bordé de pagodes et de saules, à faire à vélo, puis les plantations de thé de Longjing.")],
+spots=[
+ dict(name="Xitang", where="Zhejiang, à 1 h 30 de Shanghai", img="xitang", cap="Xitang et ses galeries couvertes au bord de l'eau",
+  tags=[("Accès", "TGV jusqu'à Jiashan Sud, puis bus ou taxi"), ("Durée", "1 nuit"), ("Quand", "En semaine, hors vacances chinoises")],
+  text=["Contrairement à certains villages d'eau devenus des musées à ciel ouvert, Xitang est encore habité. Ses maisons blanches se reflètent dans les canaux, reliées par des ponts de pierre, et une longue galerie couverte longe l'eau sur plus d'un kilomètre.",
+        "La journée, les ruelles sont animées. Le vrai moment, c'est le soir : les lanternes rouges s'allument et les reflets dans l'eau sont superbes. Le matin très tôt, le village est presque vide et baigné de brume."],
+  tip="Dors dans une maison d'hôtes au bord du canal pour profiter du village le soir et au réveil."),
+ dict(name="Sanqingshan", where="Jiangxi", img="sanqingshan", cap="Les pitons de granit de Sanqingshan",
+  tags=[("Accès", "TGV jusqu'à Shangrao, puis bus (1 h 30)"), ("Durée", "1 à 2 jours"), ("Quand", "Avril-mai et octobre")],
+  text=["Sanqingshan, c'est le paysage d'estampe chinoise par excellence : des pics de granit aux formes de personnages et d'animaux, des pins accrochés à la roche et une mer de nuages qui monte des vallées.",
+        "Des passerelles en bois sont accrochées à la falaise, à plus de 1 000 mètres d'altitude, et permettent de faire le tour des sommets. C'est aussi beau que Huangshan, son célèbre voisin, avec une fraction des visiteurs."],
+  tip="Dors au sommet pour voir le lever du soleil au-dessus des nuages."),
+ dict(name="Les villages de Wuyuan", where="Jiangxi", img="wuyuan", cap="Un village de Wuyuan au milieu des champs",
+  tags=[("Accès", "TGV jusqu'à Wuyuan, puis bus ou voiture"), ("Durée", "2 jours"), ("Quand", "Mi-mars à mi-avril pour le colza")],
+  text=["Wuyuan est un ensemble de dizaines de villages hui aux maisons blanches et aux toits noirs, posés au milieu des rizières, des collines et des rivières.",
+        "Au printemps, les champs de colza en fleur couvrent la vallée de jaune : c'est l'un des spectacles les plus photographiés de Chine. Le reste de l'année, c'est un coin de campagne paisible où l'on se promène de village en village."],
+  tip="Évite le week-end pendant la floraison du colza : les villages les plus connus sont pris d'assaut."),
+ dict(name="Hongcun et Xidi", where="Anhui, au pied du Huangshan", img="hongcun", cap="Hongcun et son lac en demi-lune",
+  tags=[("Accès", "Bus depuis la gare de Huangshan Nord (1 h)"), ("Durée", "1 nuit"), ("Quand", "Printemps et automne")],
+  text=["Deux villages anciens classés à l'Unesco, avec leurs demeures de riches marchands, leurs portes sculptées et leurs ruelles de pierre. Hongcun est construit autour d'un lac et d'un étang en demi-lune où se reflètent les maisons.",
+        "Ils sont faciles à combiner avec une randonnée au Huangshan, la montagne jaune, à moins d'une heure de route."]),
+ dict(name="Moganshan", where="Zhejiang, à 1 h de Hangzhou", img="moganshan", cap="Les forêts de bambous de Moganshan",
+  tags=[("Accès", "Train jusqu'à Deqing, puis taxi"), ("Durée", "1 à 2 nuits"), ("Quand", "Printemps à automne")],
+  text=["Des collines couvertes de forêts de bambous, d'anciennes villas des années 1920 construites par des expatriés, et aujourd'hui des maisons d'hôtes et des hôtels de charme.",
+        "C'est l'endroit idéal pour une pause au vert entre Shanghai et Hangzhou : randonnée, vélo, thé et calme."]),
+],
+route=[("Shanghai", "3 jours", "Le Bund, la concession française et une soirée à Xitang."),
+       ("Hangzhou", "2 jours", "Le lac de l'Ouest et les plantations de thé, ou une pause à Moganshan."),
+       ("Huangshan et Hongcun", "2 jours", "Les villages anciens et la montagne jaune."),
+       ("Wuyuan et Sanqingshan", "3 jours", "Les villages au milieu du colza, puis les sommets de granit.")],
+faq=[("Quel village d'eau choisir près de Shanghai ?", "Zhujiajiao est accessible en métro ; Xitang est plus beau et plus vivant le soir, surtout en semaine."),
+     ("Huangshan ou Sanqingshan ?", "Huangshan est plus célèbre et plus grand, Sanqingshan est presque aussi beau et beaucoup moins fréquenté.")],
+related=["/shanghai-que-faire/", "/regions/pekin-et-le-nord/", "/chine-hors-des-sentiers-battus/"]),
 
+# =====================================================================================
 dict(path="/regions/fujian-et-guangdong/", group=3, img="tulou", short="Fujian et Guangdong",
 title="Fujian et Guangdong : tulou, ports anciens et tours diaolou",
 h1="Fujian et Guangdong : la Chine du Sud-Est méconnue",
 desc="Que voir dans le Fujian et le Guangdong : les tulou hakka, le port ancien de Quanzhou, les diaolou de Kaiping, la vieille ville de Chaozhou et les vasières de Xiapu.",
-lead="Le Sud-Est est souvent réduit à Hong Kong et Canton. Pourtant, entre les forteresses rondes des Hakka, l'ancien port de la route de la soie maritime et les tours mi-chinoises mi-européennes, c'est l'une des régions les plus surprenantes du pays.",
-related=["/regions/guangxi-et-guizhou/", "/chine-hors-des-sentiers-battus/", "/train-chine/"],
-body="""
-<h2 id="classiques">Les classiques, en bref</h2>
-<p>Xiamen et son île piétonne de Gulangyu, Canton (Guangzhou) pour la cuisine cantonaise, et Hong Kong en porte d'entrée ou de sortie.</p>
-<h2 id="differents">Les endroits qui changent</h2>
-<h3>Les tulou du Fujian</h3>
-<p>D'immenses maisons rondes en terre où vivaient des clans hakka entiers, jusqu'à plusieurs centaines de personnes. Le groupe de Tianluokeng, quatre cercles autour d'un carré, est le plus photogénique. Classés à l'Unesco, à environ 2 à 3 h de route de Xiamen. Dors dans un tulou pour vivre le village une fois les cars partis.</p>
-[[IMG tulou|Les tulou de Tianluokeng]]
-<h3>Quanzhou (Fujian)</h3>
-<p>Le grand port de Marco Polo, classé à l'Unesco : temple Kaiyuan, mosquée ancienne, ruelles pleines de petits temples et une cuisine de rue excellente. Très peu de touristes étrangers.</p>
-[[IMG quanzhou|La cour du temple Kaiyuan, à Quanzhou]]
-<h3>Les diaolou de Kaiping (Guangdong)</h3>
-<p>Des tours fortifiées construites au début du XXe siècle par des émigrés revenus d'Amérique, qui mélangent architecture chinoise, colonnes grecques et dômes. Un paysage unique au milieu des rizières, à environ 2 h de Canton.</p>
-[[IMG kaiping|Une tour diaolou à Kaiping]]
-<h3>Chaozhou (Guangdong)</h3>
-<p>Une vieille ville préservée, un pont ancien sur la rivière et surtout une des meilleures cuisines de Chine : bœuf hotpot de Chaoshan, thé gongfu, desserts. Accessible en TGV.</p>
-<h3>Xiapu (Fujian)</h3>
-<p>Des vasières couvertes de perches de bambou et de filets, que les photographes viennent saisir au lever du soleil. Un spot rêvé pour la photo, loin de tout circuit touristique classique.</p>
-""",
-faq=[("Peut-on dormir dans un tulou ?", "Oui, plusieurs tulou ont été aménagés en maisons d'hôtes simples. Réserve à l'avance pendant les vacances chinoises.")]),
+lead="Le Sud-Est est souvent réduit à Hong Kong et à Canton. Pourtant, entre les forteresses rondes des Hakka, l'ancien port de la route de la soie maritime, les tours mi-chinoises mi-européennes et l'une des meilleures cuisines du pays, c'est l'une des régions les plus surprenantes de Chine.",
+brief=[("Meilleure saison", "Octobre à avril"), ("Durée conseillée", "7 à 10 jours"), ("Porte d'entrée", "Hong Kong, Canton ou Xiamen"), ("Pour qui", "Architecture, gastronomie, curieux")],
+classics=[("Xiamen et Gulangyu", "gulangyu", "Une île piétonne aux villas coloniales, à 10 minutes de ferry de Xiamen. Très fréquentée le week-end."),
+          ("Canton (Guangzhou)", None, "La capitale de la cuisine cantonaise : dim sum, rôtisseries et marchés."),
+          ("Hong Kong", None, "Une porte d'entrée pratique, avec des TGV directs vers Canton et Shenzhen.")],
+spots=[
+ dict(name="Les tulou du Fujian", where="Yongding et Nanjing, à 2-3 h de Xiamen", img="tulou", cap="Le groupe de tulou de Tianluokeng",
+  tags=[("Accès", "Bus ou voiture depuis Xiamen, ou TGV jusqu'à Nanjing"), ("Durée", "1 à 2 nuits"), ("Quand", "Toute l'année, hors vacances chinoises")],
+  text=["Les tulou sont d'immenses maisons communautaires en terre, rondes ou carrées, construites par les Hakka à partir du XIIe siècle pour se protéger des bandits. Certaines abritaient jusqu'à 800 personnes, sur quatre étages autour d'une cour centrale.",
+        "Le groupe de Tianluokeng, quatre tulou ronds autour d'un carré, est le plus photogénique, surtout vu d'en haut. Celui de Chengqilou, surnommé « le roi des tulou », compte plus de 400 pièces.",
+        "Plusieurs familles vivent encore dans certains tulou, et quelques-uns ont été aménagés en maisons d'hôtes simples."],
+  tip="Dors dans un tulou : le soir, quand les cars de touristes sont repartis, tu vis le village comme ses habitants."),
+ dict(name="Quanzhou", where="Fujian, à 1 h de TGV de Xiamen", img="quanzhou", cap="La cour du temple Kaiyuan à Quanzhou",
+  tags=[("Accès", "TGV depuis Xiamen ou Fuzhou"), ("Durée", "2 jours"), ("Quand", "Octobre à avril")],
+  text=["Au Moyen Âge, Quanzhou était l'un des plus grands ports du monde, point de départ de la route de la soie maritime, et Marco Polo l'a décrit. La ville est classée à l'Unesco pour ce passé cosmopolite.",
+        "On y trouve le temple Kaiyuan et ses deux pagodes de pierre, l'une des plus anciennes mosquées de Chine, des temples taoïstes et des ruelles pleines de petits sanctuaires où brûle l'encens.",
+        "C'est aussi une ville où l'on mange très bien et où les touristes étrangers sont encore rares."]),
+ dict(name="Les diaolou de Kaiping", where="Guangdong, à 2 h de Canton", img="kaiping", cap="Une tour diaolou au milieu des rizières",
+  tags=[("Accès", "Bus depuis Canton jusqu'à Kaiping, puis taxi entre les villages"), ("Durée", "1 à 2 jours"), ("Quand", "Octobre à avril")],
+  text=["Au début du XXe siècle, des émigrés partis travailler en Amérique et en Asie du Sud-Est sont revenus fortune faite. Ils ont construit des tours fortifiées pour protéger leurs familles des bandits, en mélangeant architecture chinoise, colonnes grecques, dômes et balcons à l'italienne.",
+        "Il en reste près de 1 800, dispersées au milieu des rizières. Les villages de Zili et de Majianglong sont les plus beaux."]),
+ dict(name="Chaozhou", where="Guangdong, est de la province", img="chaozhou", cap="Le pont Guangji à Chaozhou",
+  tags=[("Accès", "TGV depuis Canton, Shenzhen ou Xiamen"), ("Durée", "1 à 2 jours"), ("Quand", "Toute l'année")],
+  text=["Chaozhou a gardé une vieille ville vivante, avec ses ruelles, ses temples et le pont Guangji, un pont flottant de bateaux et de pierre sur la rivière Han.",
+        "Mais on y vient surtout pour manger : le hotpot de bœuf de Chaoshan, les raviolis, les desserts et le thé gongfu, servi en minuscules tasses partout dans la ville."],
+  tip="Le hotpot de bœuf se mange tôt : les meilleurs morceaux sont servis frais du jour."),
+ dict(name="Xiapu", where="Fujian, au nord de Fuzhou", img="xiapu", cap="Les vasières de Xiapu",
+  tags=[("Accès", "TGV jusqu'à Xiapu, puis voiture avec chauffeur"), ("Durée", "2 jours"), ("Quand", "Printemps et automne")],
+  text=["Les vasières de Xiapu, couvertes de perches de bambou, de filets et de parcs à algues, forment des motifs incroyables à marée basse. C'est un spot très connu des photographes chinois.",
+        "Les meilleurs moments sont le lever et le coucher du soleil, quand la lumière rasante fait briller l'eau entre les perches."],
+  tip="Les horaires des marées changent tout : un chauffeur local connaît les bons spots selon l'heure."),
+],
+route=[("Hong Kong ou Canton", "2 jours", "Arrivée, dim sum et TGV vers l'Est."),
+       ("Kaiping", "1 jour", "Les tours diaolou dans les rizières."),
+       ("Chaozhou", "2 jours", "La vieille ville et la cuisine de Chaoshan."),
+       ("Tulou et Xiamen", "3 jours", "Une nuit dans un tulou, puis Gulangyu."),
+       ("Quanzhou", "2 jours", "Le vieux port de la route de la soie.")],
+faq=[("Peut-on dormir dans un tulou ?", "Oui, plusieurs tulou ont été aménagés en maisons d'hôtes simples. Réserve à l'avance pendant les vacances chinoises."),
+     ("Fait-il très chaud dans le Sud-Est ?", "De juin à septembre, il fait chaud et humide, avec des typhons possibles. L'automne et l'hiver sont doux et agréables.")],
+related=["/regions/guangxi-et-guizhou/", "/chine-hors-des-sentiers-battus/", "/train-chine/"]),
 
+# =====================================================================================
 dict(path="/regions/guangxi-et-guizhou/", group=3, img="xingping", short="Guangxi et Guizhou",
 title="Guangxi et Guizhou : rivière Li, rizières et villages dong",
 h1="Guangxi et Guizhou : karsts, rizières et villages des minorités",
 desc="Que voir dans le Guangxi et le Guizhou au-delà de Guilin : Xingping sur la rivière Li, les rizières de Longji, le village dong de Zhaoxing et la cascade de Detian.",
-lead="Guilin et Yangshuo sont célèbres pour leurs pitons karstiques. Un peu plus loin, le Guangxi et le Guizhou voisin offrent des rizières en terrasses, des villages de minorités en bois et des paysages encore très peu touristiques.",
-related=["/regions/yunnan/", "/regions/fujian-et-guangdong/", "/chine-hors-des-sentiers-battus/"],
-body="""
-<h2 id="classiques">Les classiques, en bref</h2>
-<p>La croisière sur la rivière Li entre Guilin et Yangshuo, et le vélo dans la campagne de Yangshuo, entre rizières et pitons calcaires.</p>
-<h2 id="differents">Les endroits qui changent</h2>
-<h3>Xingping (Guangxi)</h3>
-<p>Le paysage du billet de 20 yuans. Un vieux bourg calme au bord de la rivière Li, à environ 1 h de Yangshuo, avec une randonnée au sommet de la colline Laozhai pour une vue spectaculaire sur les méandres.</p>
-[[IMG xingping|Xingping et la rivière Li]]
-<h3>Les rizières de Longji (Guangxi)</h3>
-<p>Des terrasses qui couvrent des montagnes entières, autour des villages zhuang et yao de Ping'an et Dazhai. Dors au village et marche entre les deux. Superbes au printemps (rizières en eau) et en septembre-octobre (riz doré).</p>
-<h3>Zhaoxing (Guizhou)</h3>
-<p>Un des plus grands villages dong, avec ses tours du tambour en bois et ses ponts couverts « du vent et de la pluie ». Accessible depuis la gare TGV de Congjiang ou Liping. Le soir, tu peux assister à des chants traditionnels.</p>
-[[IMG zhaoxing|Zhaoxing au coucher du soleil]]
-<h3>La cascade de Detian (Guangxi)</h3>
-<p>Une immense cascade transfrontalière avec le Vietnam, au milieu de paysages karstiques verdoyants. Le trajet est long, mais la région est presque vide de touristes étrangers.</p>
-<h2 id="combiner">Comment combiner</h2>
-<p>Guilin → Longji (2 jours) → Sanjiang et Zhaoxing (2 jours) → Yangshuo et Xingping (3 jours) : une semaine dense en paysages.</p>
-""",
-faq=[("Quand voir les rizières de Longji ?", "En mai-juin quand elles sont en eau, et en septembre-octobre quand le riz est doré. Évite l'hiver, où elles sont brunes.")]),
+lead="Guilin et Yangshuo sont célèbres dans le monde entier pour leurs pitons karstiques. Mais il suffit de s'éloigner un peu pour trouver des rizières qui couvrent des montagnes entières, des villages de bois habités par les minorités dong et miao, et des cascades presque inconnues.",
+brief=[("Meilleure saison", "Avril-mai et septembre-novembre"), ("Durée conseillée", "8 à 12 jours"), ("Porte d'entrée", "Guilin (TGV depuis Canton, Shanghai ou Pékin)"), ("Pour qui", "Nature, vélo, randonnée, cultures minoritaires")],
+classics=[("La rivière Li", "yangshuo", "La croisière ou le radeau de bambou entre Guilin et Yangshuo, au milieu des pitons calcaires."),
+          ("Yangshuo à vélo", None, "Les petites routes de campagne autour de la rivière Yulong, entre rizières et montagnes."),
+          ("Guilin", None, "Une ville agréable, surtout comme point de départ.")],
+spots=[
+ dict(name="Xingping", where="Guangxi, à 1 h de Yangshuo", img="xingping", cap="La rivière Li à Xingping",
+  tags=[("Accès", "Bus depuis Yangshuo ou TGV jusqu'à Yangshuo"), ("Durée", "1 à 2 nuits"), ("Quand", "Avril à novembre")],
+  text=["Le paysage imprimé sur le billet de 20 yuans, c'est ici : la rivière Li qui serpente entre des pitons calcaires couverts de végétation.",
+        "Xingping est un vieux bourg beaucoup plus calme que Yangshuo. La randonnée jusqu'au sommet de la colline Laozhai (environ 30 minutes de montée raide) offre l'une des plus belles vues de Chine sur les méandres de la rivière.",
+        "On peut aussi longer la rivière à pied jusqu'au village de Yucun, ou descendre un tronçon en radeau de bambou."],
+  tip="Monte à Laozhai pour le lever ou le coucher du soleil, quand la brume flotte entre les pitons."),
+ dict(name="Les rizières de Longji", where="Longsheng, à 2 h de Guilin", img="longji", cap="Les terrasses de Longji",
+  tags=[("Accès", "Bus depuis Guilin, puis navette jusqu'aux villages"), ("Durée", "2 jours"), ("Quand", "Mai-juin (en eau) et septembre-octobre (dorées)")],
+  text=["Les « rizières de l'épine dorsale du dragon » couvrent des montagnes entières, des vallées jusqu'aux sommets, façonnées depuis des siècles par les peuples zhuang et yao.",
+        "Le mieux est de dormir dans un village (Ping'an ou Dazhai) et de marcher de l'un à l'autre par les sentiers à travers les terrasses : environ 4 à 5 heures de randonnée.",
+        "À Huangluo, les femmes yao sont connues pour leurs cheveux qu'elles ne coupent qu'une fois dans leur vie."]),
+ dict(name="Zhaoxing", where="Guizhou, à la frontière du Guangxi", img="zhaoxing", cap="Zhaoxing au coucher du soleil",
+  tags=[("Accès", "TGV jusqu'à Congjiang, puis bus (1 h)"), ("Durée", "2 nuits"), ("Quand", "Toute l'année, plus calme hors été")],
+  text=["L'un des plus grands villages dong de Chine : des maisons de bois sur pilotis, cinq tours du tambour (une par clan) et des ponts couverts « du vent et de la pluie » au-dessus de la rivière.",
+        "Les Dong sont célèbres pour leurs chants polyphoniques, classés au patrimoine immatériel de l'Unesco. Le soir, des représentations ont lieu dans le village.",
+        "Autour, des villages plus petits comme Tang'an sont accessibles à pied à travers les rizières."],
+  tip="Combine avec Sanjiang (pont couvert de Chengyang) en chemin depuis Guilin."),
+ dict(name="La cascade de Detian", where="Guangxi, frontière vietnamienne", img="detian", cap="La cascade de Detian",
+  tags=[("Accès", "Bus depuis Nanning (environ 4 h)"), ("Durée", "1 à 2 jours"), ("Quand", "Août à octobre pour le débit")],
+  text=["Une immense cascade à plusieurs niveaux, partagée entre la Chine et le Vietnam, au milieu de pitons karstiques et de rizières. C'est l'une des plus grandes cascades transfrontalières d'Asie.",
+        "La région, autour de Nanning, est presque inconnue des touristes occidentaux : routes de campagne, villages zhuang et paysages de karst à perte de vue."]),
+],
+route=[("Guilin", "1 jour", "Arrivée et départ vers les rizières."),
+       ("Longji", "2 jours", "Nuit dans un village et randonnée Ping'an-Dazhai."),
+       ("Sanjiang et Zhaoxing", "2 à 3 jours", "Ponts couverts et villages dong."),
+       ("Yangshuo et Xingping", "3 jours", "Vélo, rivière Li et colline Laozhai.")],
+faq=[("Quand voir les rizières de Longji ?", "En mai-juin quand elles sont en eau, et en septembre-octobre quand le riz est doré. Évite l'hiver, où elles sont brunes."),
+     ("Yangshuo est-il trop touristique ?", "Le centre (West Street) l'est, mais la campagne autour reste superbe. Dors à l'extérieur du centre, ou à Xingping.")],
+related=["/regions/yunnan/", "/regions/fujian-et-guangdong/", "/chine-hors-des-sentiers-battus/"]),
 
+# =====================================================================================
 dict(path="/regions/yunnan/", group=3, img="shaxi", short="Yunnan",
 title="Yunnan hors des sentiers battus : Shaxi, Nuodeng, Yuanyang",
 h1="Yunnan : la province des villages et des montagnes",
 desc="Que voir au Yunnan au-delà de Dali et Lijiang : le village de Shaxi, la gorge du Saut du Tigre, les rizières de Yuanyang, la vieille ville de Jianshui et le village de sel de Nuodeng.",
-lead="Le Yunnan est la province la plus variée de Chine : 25 minorités, des glaciers, des rizières, de la jungle. Dali et Lijiang sont devenues très touristiques, mais il suffit de s'en éloigner un peu pour retrouver des villages authentiques.",
-related=["/regions/sichuan-et-plateau-tibetain/", "/regions/guangxi-et-guizhou/", "/quand-partir-en-chine/"],
-body="""
-<h2 id="classiques">Les classiques, en bref</h2>
-<p>Kunming en porte d'entrée, Dali et son lac Erhai à vélo, Lijiang et sa vieille ville (très fréquentée), Shangri-La aux portes du Tibet.</p>
-<h2 id="differents">Les endroits qui changent</h2>
-<h3>Shaxi</h3>
-<p>Un ancien relais de la route du thé et des chevaux, entre Dali et Lijiang, avec sa place de marché, son théâtre en bois et ses rizières. Le marché du vendredi attire les villageois bai et yi des alentours.</p>
-[[IMG shaxi|Shaxi et sa vallée]]
-<h3>La gorge du Saut du Tigre</h3>
-<p>Une des plus belles randonnées de Chine : deux jours sur un sentier en balcon, à près de 2 000 m au-dessus du Yangtsé, avec nuit en guesthouse. Accessible depuis Lijiang.</p>
-<h3>Les rizières de Yuanyang</h3>
-<p>Des terrasses hani taillées sur des montagnes entières, classées à l'Unesco. Spectaculaires au lever et au coucher du soleil, de décembre à mars quand elles sont en eau.</p>
-<h3>Jianshui</h3>
-<p>Une vieille ville vivante, avec un grand temple de Confucius, des demeures anciennes et une spécialité de tofu grillé. Sur la route de Yuanyang.</p>
-<h3>Nuodeng</h3>
-<p>Un village bai accroché à une colline, qui vit depuis des siècles de ses sources salées et de son jambon. Presque aucun touriste, et une ambiance hors du temps.</p>
-<h2 id="combiner">Comment combiner</h2>
-<p>Kunming → Dali → Shaxi → Lijiang → gorge du Saut du Tigre, en 8 à 10 jours. Ajoute Jianshui et Yuanyang au départ de Kunming si tu as une semaine de plus.</p>
-""",
-faq=[("Quand partir au Yunnan ?", "D'octobre à avril, la saison sèche. De juin à septembre, la mousson apporte beaucoup de pluie.")]),
+lead="Le Yunnan est la province la plus variée de Chine : 25 minorités, des glaciers, des rizières en terrasses, de la jungle tropicale et un climat doux toute l'année. Dali et Lijiang sont devenues très touristiques, mais il suffit de s'en éloigner un peu pour retrouver des villages authentiques.",
+brief=[("Meilleure saison", "Octobre à avril (saison sèche)"), ("Durée conseillée", "10 à 14 jours"), ("Porte d'entrée", "Kunming"), ("Pour qui", "Villages, randonnée, minorités, rythme lent")],
+classics=[("Dali et le lac Erhai", "erhai", "Une vieille ville entourée de montagnes et un grand lac dont on fait le tour à vélo électrique."),
+          ("Lijiang", "lijiang", "Une vieille ville naxi superbe mais très fréquentée. Les villages voisins de Baisha et Shuhe sont plus calmes."),
+          ("Shangri-La", None, "Les portes du monde tibétain, à plus de 3 000 m, avec le monastère de Songzanlin.")],
+spots=[
+ dict(name="Shaxi", where="Entre Dali et Lijiang", img="shaxi", cap="La vallée de Shaxi",
+  tags=[("Accès", "Bus ou voiture depuis Dali (2 h) ou Jianchuan"), ("Durée", "2 à 3 nuits"), ("Quand", "Octobre à mai")],
+  text=["Shaxi était une étape de la route du thé et des chevaux, qui reliait le Yunnan au Tibet. Le village a gardé sa place de marché pavée, son théâtre en bois sur pilotis et ses vieilles auberges de caravaniers.",
+        "Autour, une vallée de rizières et de villages bai, où l'on se promène à pied ou à vélo. Le marché du vendredi attire les habitants des villages voisins, venus vendre légumes, animaux et artisanat.",
+        "C'est l'endroit parfait pour ralentir quelques jours, loin des foules de Lijiang."],
+  tip="Monte jusqu'au temple de Shibaoshan, avec ses grottes sculptées, pour une belle randonnée d'une journée."),
+ dict(name="La gorge du Saut du Tigre", where="Entre Lijiang et Shangri-La", img="tigerleaping", cap="La gorge du Saut du Tigre",
+  tags=[("Accès", "Bus depuis Lijiang jusqu'à Qiaotou"), ("Durée", "2 jours de randonnée"), ("Quand", "Octobre à mai")],
+  text=["L'une des gorges les plus profondes du monde : le Yangtsé s'y engouffre entre deux montagnes de plus de 5 000 mètres. Le sentier « haut » suit la falaise sur environ 25 km, avec des vues vertigineuses.",
+        "On dort dans des guesthouses accrochées à la montagne, avec terrasse sur la gorge. La randonnée est accessible à toute personne en forme, sans matériel technique."],
+  tip="Laisse ton gros sac à Qiaotou (consigne dans les guesthouses) et marche léger."),
+ dict(name="Les rizières de Yuanyang", where="Sud du Yunnan, à 6 h de Kunming", img="yuanyang", cap="Les terrasses hani de Yuanyang",
+  tags=[("Accès", "Bus depuis Kunming ou Jianshui"), ("Durée", "2 nuits"), ("Quand", "Décembre à mars (terrasses en eau)")],
+  text=["Les Hani sculptent ces montagnes depuis plus de 1 000 ans : des milliers de terrasses descendent jusqu'au fond des vallées, classées au patrimoine mondial de l'Unesco.",
+        "En hiver, quand elles sont remplies d'eau, elles reflètent le ciel. Au lever et au coucher du soleil, les couleurs changent minute par minute. Les points de vue de Duoyishu (lever) et Bada (coucher) sont les plus célèbres."],
+  tip="Le brouillard est fréquent : prévois au moins deux levers de soleil pour avoir une chance."),
+ dict(name="Jianshui", where="Sud du Yunnan, sur la route de Yuanyang", img="jianshui", cap="Jianshui",
+  tags=[("Accès", "TGV depuis Kunming (environ 1 h 30)"), ("Durée", "1 à 2 jours"), ("Quand", "Toute l'année")],
+  text=["Une vieille ville vivante, loin des circuits classiques, avec l'un des plus grands temples de Confucius de Chine, des demeures familiales immenses comme la résidence Zhu, et des puits anciens où les habitants viennent encore chercher l'eau.",
+        "Spécialité locale : le tofu grillé, que l'on mange autour de petits barbecues dans la rue, et les poteries de terre violette."]),
+ dict(name="Nuodeng", where="Nord-ouest de Dali", img="nuodeng", cap="Nuodeng",
+  tags=[("Accès", "Voiture depuis Dali (environ 3 h)"), ("Durée", "1 à 2 nuits"), ("Quand", "Octobre à avril")],
+  text=["Un village bai accroché à une colline, qui vit depuis plus de mille ans de ses sources salées : le sel y a fait la richesse des familles, et l'on y produit toujours un jambon réputé.",
+        "Peu de voyageurs y viennent, et l'ambiance est hors du temps : ruelles en pente, maisons en bois et en terre, et vue sur la rivière en contrebas."]),
+],
+route=[("Kunming", "1 jour", "Arrivée, marché aux fleurs et TGV vers le Sud."),
+       ("Jianshui et Yuanyang", "4 jours", "La vieille ville, puis les rizières hani."),
+       ("Dali", "2 jours", "Le tour du lac Erhai à vélo."),
+       ("Shaxi", "3 jours", "Le village, la vallée et le marché du vendredi."),
+       ("Lijiang et la gorge du Saut du Tigre", "3 jours", "Baisha, puis deux jours de randonnée.")],
+faq=[("Quand partir au Yunnan ?", "D'octobre à avril, la saison sèche. De juin à septembre, la mousson apporte beaucoup de pluie et parfois des glissements de terrain."),
+     ("Faut-il un guide pour le Yunnan ?", "Non. Les trains, les bus et les chauffeurs privés réservables sur place suffisent, avec Amap et un traducteur.")],
+related=["/regions/sichuan-et-plateau-tibetain/", "/regions/guangxi-et-guizhou/", "/quand-partir-en-chine/"]),
 
+# =====================================================================================
 dict(path="/regions/sichuan-et-plateau-tibetain/", group=3, img="tagong", short="Sichuan et plateau tibétain",
 title="Sichuan et Ouest tibétain : Danba, Tagong, Langmusi",
 h1="Sichuan et plateau tibétain : la culture tibétaine sans permis",
 desc="Que voir dans le Sichuan au-delà des pandas de Chengdu : les villages tibétains de Danba, les prairies de Tagong, les monastères de Langmusi et les monts Siguniang, sans permis Tibet.",
-lead="Pas besoin d'aller au Tibet (et de son permis spécial) pour découvrir la culture tibétaine : l'Ouest du Sichuan et le Sud du Gansu sont peuplés de Tibétains, avec monastères, prairies d'altitude et montagnes enneigées.",
-related=["/regions/yunnan/", "/chine-hors-des-sentiers-battus/", "/quand-partir-en-chine/"],
-body="""
-<h2 id="classiques">Les classiques, en bref</h2>
-<p>Chengdu (base des pandas, maisons de thé, hotpot), le Grand Bouddha de Leshan et le mont Emei. Compte 3 à 4 jours.</p>
-<h2 id="differents">Les endroits qui changent</h2>
-<h3>Danba</h3>
-<p>Des villages tibétains jiarong perchés au-dessus des gorges, avec leurs maisons de pierre décorées et leurs tours de guet millénaires. Le village de Jiaju est l'un des plus beaux. Environ 6 à 7 h de route depuis Chengdu.</p>
-[[IMG danba|Les tours de pierre de Danba]]
-<h3>Tagong</h3>
-<p>Des prairies d'altitude, un monastère, des yacks et le massif enneigé du Zhara Lhatse. À environ 3 700 m d'altitude : prends le temps de t'acclimater et monte progressivement.</p>
-[[IMG tagong|Le monastère de Jinlong, près de Tagong]]
-<h3>Langmusi (Gansu-Sichuan)</h3>
-<p>Un village coupé en deux par un ruisseau, avec un monastère de chaque côté, entouré de gorges et de prairies. Idéal pour plusieurs jours de randonnée.</p>
-[[IMG langmusi|Langmusi et ses monastères]]
-<h3>Les monts Siguniang</h3>
-<p>Les « monts des Quatre Sœurs » : des vallées alpines, des sommets enneigés et des randonnées à cheval, à environ 4 h de Chengdu par la nouvelle route.</p>
-<div class="box warn"><p><strong>À savoir :</strong> ces régions sont en altitude (souvent plus de 3 000 m) et l'accès peut être temporairement fermé aux étrangers lors de certains événements. Renseigne-toi juste avant de partir.</p></div>
-""",
+lead="Pas besoin d'aller au Tibet, ni de son permis spécial, pour découvrir la culture tibétaine : l'Ouest du Sichuan et le Sud du Gansu sont peuplés de Tibétains, avec leurs monastères, leurs prairies d'altitude et leurs montagnes enneigées. C'est l'une des régions les plus spectaculaires de Chine.",
+brief=[("Meilleure saison", "Mai-juin et septembre-octobre"), ("Durée conseillée", "10 à 14 jours"), ("Porte d'entrée", "Chengdu"), ("Pour qui", "Montagne, culture tibétaine, voyageurs aventureux")],
+classics=[("Les pandas de Chengdu", "panda", "La base de recherche des pandas géants. Viens à l'ouverture, quand ils mangent et sont actifs."),
+          ("Le Grand Bouddha de Leshan", "leshan", "Un bouddha de 71 mètres sculpté dans la falaise, à 1 h de TGV de Chengdu."),
+          ("Les maisons de thé de Chengdu", None, "Le parc du Peuple, le thé au jasmin, le mahjong et le hotpot le soir.")],
+spots=[
+ dict(name="Danba", where="Ouest du Sichuan, à 6-7 h de Chengdu", img="danba", cap="Les tours de pierre de Danba",
+  tags=[("Accès", "Bus depuis Chengdu"), ("Durée", "2 nuits"), ("Quand", "Avril-juin et septembre-octobre")],
+  text=["Danba est entourée de villages tibétains jiarong perchés au-dessus des gorges, avec de grandes maisons de pierre aux fenêtres peintes en blanc et rouge.",
+        "Sa particularité : des tours de guet en pierre, hautes de 20 à 40 mètres, construites il y a plusieurs siècles. Le village de Jiaju, réparti sur une montagne entière, est souvent cité parmi les plus beaux villages de Chine.",
+        "Dormir chez l'habitant permet de découvrir la vie et la cuisine tibétaines, avec le thé au beurre de yak."]),
+ dict(name="Tagong", where="Ouest du Sichuan, environ 3 700 m", img="tagong", cap="Le monastère de Jinlong, près de Tagong",
+  tags=[("Accès", "Bus depuis Kangding (environ 2 h)"), ("Durée", "2 à 3 nuits"), ("Quand", "Juin à septembre pour les prairies vertes")],
+  text=["Tagong, c'est la carte postale du plateau tibétain : des prairies à perte de vue, des yacks, des tentes de nomades, des drapeaux de prières qui claquent au vent et, au fond, le sommet enneigé du Zhara Lhatse.",
+        "Le monastère du village et ses moines, les promenades à cheval et les levers de soleil sur la montagne en font une étape inoubliable."],
+  tip="Arrive par Kangding et prends le temps de t'acclimater : l'altitude se fait sentir dès les premiers efforts."),
+ dict(name="Langmusi", where="Frontière Gansu-Sichuan", img="langmusi", cap="Langmusi",
+  tags=[("Accès", "Bus depuis Lanzhou, Xiahe ou le nord du Sichuan"), ("Durée", "2 à 3 nuits"), ("Quand", "Mai à octobre")],
+  text=["Un village coupé en deux par un ruisseau, avec un monastère de chaque côté : l'un dans le Gansu, l'autre dans le Sichuan. Les pèlerins font le tour des moulins à prières dès l'aube.",
+        "Autour, des gorges, des prairies et des collines où l'on peut randonner plusieurs jours, ou partir à cheval avec un guide local."]),
+ dict(name="Les monts Siguniang", where="Aba, à environ 4 h de Chengdu", img="siguniang", cap="Les monts Siguniang",
+  tags=[("Accès", "Bus ou voiture depuis Chengdu"), ("Durée", "2 à 3 jours"), ("Quand", "Mai à octobre")],
+  text=["Les « monts des Quatre Sœurs » forment un massif de quatre sommets enneigés, le plus haut à 6 250 mètres. Trois vallées (Changping, Haizi et Shuangqiao) permettent de randonner au milieu des forêts, des lacs et des prairies.",
+        "C'est l'une des montagnes alpines les plus accessibles depuis Chengdu, et un bon premier pas vers le plateau."]),
+],
+route=[("Chengdu", "3 jours", "Pandas, maisons de thé, hotpot, et Leshan en excursion."),
+       ("Siguniang", "2 jours", "Randonnée dans la vallée de Changping."),
+       ("Danba", "2 jours", "Villages tibétains et tours de pierre."),
+       ("Tagong", "3 jours", "Prairies, monastère et nuit chez l'habitant."),
+       ("Retour par Kangding", "1 jour", "Bus jusqu'à Chengdu.")],
 faq=[("Faut-il un permis pour l'Ouest du Sichuan ?", "Non, contrairement à la région autonome du Tibet. Des restrictions temporaires peuvent toutefois s'appliquer : vérifie avant de partir."),
-     ("Comment éviter le mal des montagnes ?", "Monte progressivement, bois beaucoup d'eau, évite l'alcool les premiers jours et redescends si les symptômes s'aggravent.")]),
+     ("Comment éviter le mal des montagnes ?", "Monte progressivement, bois beaucoup d'eau, évite l'alcool les premiers jours et redescends si les symptômes s'aggravent.")],
+related=["/regions/yunnan/", "/chine-hors-des-sentiers-battus/", "/quand-partir-en-chine/"]),
 ]

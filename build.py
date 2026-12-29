@@ -90,6 +90,23 @@ footer{background:var(--deep);color:#cfe7df;font-size:14px;margin-top:50px;paddi
 @media(prefers-reduced-motion:reduce){.slide{animation:none}.slide:first-child{opacity:1}}
 .credits{border-top:1px solid var(--line);margin-top:40px;padding:14px 0 4px;font-size:12px;color:var(--mute)}
 .credits h2{font-size:14px;margin:0 0 6px;color:var(--mute)}.credits ul{margin:0;padding-left:18px;columns:2 320px}.credits a{color:var(--mute)}
+.brief{display:grid;grid-template-columns:repeat(auto-fit,minmax(160px,1fr));gap:1px;background:var(--line);border:1px solid var(--line);border-radius:14px;overflow:hidden;margin:24px 0}
+.brief div{background:#fff;padding:12px 16px}.brief span{display:block;font-size:12px;text-transform:uppercase;letter-spacing:.06em;color:var(--mute)}.brief strong{font-size:15px;color:var(--deep)}
+.classics{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:16px}
+.cl img,.cl .ph{width:100%;aspect-ratio:3/2;object-fit:cover;height:auto;border-radius:10px}
+.cl .ph{background:var(--mint);display:grid;place-items:center;font-size:40px;color:var(--jade)}
+.cl h3{margin:10px 0 4px;font-size:17px}.cl p{margin:0;font-size:15px;color:#3b4a45}
+.spot{position:relative;margin:46px 0 0;padding-top:6px}
+.spot .num{font-family:Outfit,sans-serif;font-size:54px;font-weight:700;color:var(--red);line-height:1;opacity:.9}
+.spot h3{font-size:27px;margin:4px 0 2px}.spot .where{margin:0 0 14px;color:var(--mute);font-size:14px;text-transform:uppercase;letter-spacing:.05em}
+figure.big{margin:0 calc(50% - min(48vw,520px)) 16px}figure.big img{border-radius:14px;aspect-ratio:3/2}
+figure.big figcaption{text-align:center}
+.chips{list-style:none;padding:0;margin:0 0 14px;display:flex;flex-wrap:wrap;gap:8px}
+.chips li{background:var(--mint);border-radius:10px;padding:6px 12px;font-size:14px}.chips span{display:block;font-size:11px;text-transform:uppercase;letter-spacing:.05em;color:var(--jade);font-weight:600}
+.tip{background:var(--pink);border-left:4px solid var(--red);padding:10px 14px;border-radius:0 10px 10px 0}
+.route{list-style:none;padding:0;margin:20px 0;border-left:3px solid var(--jade)}
+.route li{position:relative;padding:0 0 18px 24px}.route li::before{content:"";position:absolute;left:-9px;top:4px;width:15px;height:15px;border-radius:50%;background:#fff;border:3px solid var(--jade)}
+.route em{color:var(--red);font-style:normal;font-size:14px;margin-left:6px}.route p{margin:2px 0 0}
 .disc{font-size:13px;color:var(--mute)}
 @media(max-width:600px){.cta{grid-template-columns:1fr}.cta img{max-width:120px}nav.menu{display:none}}
 """
@@ -107,6 +124,32 @@ L = {
 }
 
 def esc(s): return html.escape(s, quote=True)
+
+if os.path.exists("photos.json"):
+    with open("photos.json", encoding="utf-8") as _f:
+        for _k, _v in json.load(_f).items():
+            PHOTOS.setdefault(_k, tuple(_v))
+
+def has(img): return bool(img) and img in PHOTOS and os.path.exists(f"img/{img}.webp")
+
+def region_body(a):
+    o = ['<div class="brief">' + "".join(f'<div><span>{esc(k)}</span><strong>{esc(v)}</strong></div>' for k, v in a["brief"]) + '</div>']
+    o.append('<h2 id="classiques">Les classiques, en bref</h2><div class="classics">')
+    for name, img, txt in a["classics"]:
+        ph = f'<img src="/img/{img}.webp" alt="{esc(name)}" loading="lazy" width="600" height="400">' if has(img) else '<div class="ph">游</div>'
+        o.append(f'<div class="cl">{ph}<h3>{esc(name)}</h3><p>{esc(txt)}</p></div>')
+    o.append('</div><h2 id="differents">Les endroits qui changent</h2>')
+    for i, sp in enumerate(a["spots"], 1):
+        fig = f'<figure class="big"><img src="/img/{sp["img"]}.webp" alt="{esc(sp["cap"])}" loading="lazy" width="1200" height="675"><figcaption>{esc(sp["cap"])}</figcaption></figure>' if has(sp.get("img")) else ""
+        chips = "".join(f'<li><span>{esc(k)}</span>{esc(v)}</li>' for k, v in sp["tags"])
+        paras = "".join(f"<p>{esc(t)}</p>" for t in sp["text"])
+        tip = f'<p class="tip"><strong>Bon à savoir :</strong> {esc(sp["tip"])}</p>' if sp.get("tip") else ""
+        o.append(f'<article class="spot"><div class="num">{i:02d}</div><h3>{esc(sp["name"])}</h3><p class="where">{esc(sp["where"])}</p>{fig}<ul class="chips">{chips}</ul>{paras}{tip}</article>')
+    o.append('<h2 id="itineraire">Itinéraire conseillé</h2><ol class="route">')
+    for step, days, txt in a["route"]:
+        o.append(f'<li><strong>{esc(step)}</strong> <em>{esc(days)}</em><p>{esc(txt)}</p></li>')
+    o.append('</ol>[[TRIP_TRAIN]]')
+    return "".join(o)
 
 def credit(img, lang):
     p = PHOTOS[img]
@@ -196,7 +239,8 @@ def article_page(a, lang, all_arts, pair):
     if a.get("faq"):
         schema.append({"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [
             {"@type": "Question", "name": q, "acceptedAnswer": {"@type": "Answer", "text": r}} for q, r in a["faq"]]})
-    import re
+    if a.get("spots"):
+        a = dict(a, body=region_body(a))
     h2s = re.findall(r'<h2 id="([^"]+)">(.*?)</h2>', a["body"])
     toc = ""
     if len(h2s) >= 3:
