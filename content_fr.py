@@ -47,11 +47,12 @@ body="""
 [[GUIDE]]
 <h2 id="probleme">Si le paiement ne passe pas</h2>
 <ul>
-<li>Vérifie que tu as bien internet : l'appli doit se connecter pour générer le QR code. D'où l'intérêt d'une <a href="/internet-chine-esim-vpn/">eSIM</a>.</li>
+<li>Vérifie que tu as bien internet : l'appli doit se connecter pour générer le QR code. D'où l'intérêt d'une <a href="/esim-chine/">eSIM</a>.</li>
 <li>Essaie une autre carte (garde une deuxième carte d'une autre banque).</li>
 <li>Bascule sur WeChat Pay.</li>
 <li>Paie en espèces : retire des yuans dans un distributeur de grande banque (Bank of China, ICBC) qui accepte les cartes étrangères.</li>
 </ul>
+[[HOLAFLY]]
 """,
 faq=[("Peut-on payer en euros en Chine ?", "Non. Tout se paie en yuans (¥, aussi appelés RMB). Alipay et WeChat Pay convertissent automatiquement depuis ta carte en euros."),
      ("Alipay marche-t-il avec une carte Revolut ou une néobanque ?", "En général oui, tant que c'est une carte Visa ou Mastercard. Garde une deuxième carte d'une autre banque en secours."),
@@ -63,7 +64,7 @@ title="Internet en Chine : eSIM ou VPN pour Google et WhatsApp (2027)",
 h1="Internet en Chine : eSIM, VPN, quelle solution choisir ?",
 desc="Google, WhatsApp et Instagram sont bloqués en Chine. eSIM étrangère, VPN ou SIM chinoise : ce qui marche vraiment, combien de data prévoir et comment l'installer avant de partir.",
 lead="En Chine, Google, Gmail, WhatsApp, Instagram, YouTube et la plupart des services occidentaux sont bloqués. Pour garder ton téléphone utile, il faut une solution prête avant de partir. La plus simple : une eSIM de voyage.",
-related=["/payer-en-chine/", "/applis-chine/", "/visa-chine/"],
+related=["/esim-chine/", "/payer-en-chine/", "/applis-chine/"],
 body="""
 <h2 id="bloque">Ce qui est bloqué en Chine</h2>
 <p>Le « grand pare-feu » bloque Google (Maps, Gmail, Drive, recherche), WhatsApp, Instagram, Facebook, YouTube, X, la plupart des sites d'actualité étrangers et beaucoup d'IA. Ce qui marche sans rien faire : Apple Maps (assez bien en Chine), iMessage, Outlook, Booking, et toutes les applis chinoises.</p>
@@ -76,6 +77,7 @@ body="""
 <li>Active-la à l'atterrissage : active la ligne eSIM pour les données et l'itinérance de données.</li>
 </ul>
 <p><strong>Combien de data ?</strong> 10 à 20 Go pour deux semaines suffisent pour Maps, les applis, les messages et les photos. Prends plus si tu partages beaucoup de vidéos.</p>
+<p>Le détail (installation, compatibilité, data) est dans <a href="/esim-chine/">quelle eSIM pour la Chine</a>.</p>
 <div class="box"><p><strong>Laquelle prendre ?</strong> Pour un premier voyage, je conseille <strong>Holafly</strong> : forfaits en data illimitée (plus besoin de compter les Go), installation en deux minutes par QR code et service client en français.</p></div>
 [[HOLAFLY]]
 
@@ -100,6 +102,55 @@ body="""
 faq=[("WhatsApp marche-t-il en Chine ?", "Pas sur le réseau chinois ni en Wi-Fi. Il marche avec une eSIM étrangère ou un VPN."),
      ("Est-ce légal d'utiliser un VPN en Chine en touriste ?", "Les VPN non autorisés sont officiellement interdits, mais en pratique les touristes qui en utilisent ne sont pas inquiétés. Une eSIM étrangère évite la question."),
      ("Mon forfait français marche-t-il en Chine ?", "Ça dépend de ton opérateur : certains forfaits incluent quelques Go en Chine. Sinon, l'itinérance hors Europe coûte très cher : prends une eSIM.")]),
+
+# ---------------------------------------------------------------- ESIM
+dict(path="/esim-chine/", en="/en/china-esim/", group=1, img="traininside", short="Quelle eSIM pour la Chine ?",
+title="Quelle eSIM pour la Chine en 2027 ? Mon conseil pour avoir Google et WhatsApp",
+h1="eSIM Chine : laquelle choisir et comment l'installer",
+desc="Une eSIM de voyage permet d'utiliser Google, WhatsApp et Instagram en Chine sans VPN. Laquelle prendre, combien de data, installation pas à pas et erreurs à éviter.",
+lead="Si tu ne dois préparer qu'une chose avant la Chine, c'est internet. Sans connexion, pas d'Alipay, pas de Didi, pas de traduction, pas de carte. La solution la plus simple : une eSIM de voyage, installée chez toi avant de partir.",
+related=["/internet-chine-esim-vpn/", "/payer-en-chine/", "/applis-chine/"],
+body="""
+<h2 id="pourquoi">Pourquoi une eSIM étrangère change tout en Chine</h2>
+<p>Avec une SIM chinoise ou le Wi-Fi de l'hôtel, tu passes par le réseau chinois : Google, WhatsApp, Instagram, Gmail et YouTube sont bloqués. Une eSIM de voyage fait transiter tes données par un opérateur hors de Chine. Résultat : <strong>tes applis habituelles marchent comme en France, sans VPN</strong>, et les applis chinoises (Alipay, Didi, Amap) marchent aussi.</p>
+<p>Autre avantage : ta SIM française reste dans le téléphone. Tu continues à recevoir tes SMS de banque, utiles pour valider un paiement.</p>
+
+<h2 id="laquelle">Laquelle je conseille : Holafly</h2>
+<p>Pour un voyage touristique, je conseille <strong>Holafly</strong>, pour trois raisons :</p>
+<ul>
+<li><strong>Data illimitée :</strong> tu ne comptes pas les Go. En Chine, tu passes ta journée sur Amap, Alipay, Didi et le traducteur photo : c'est là qu'on explose un petit forfait.</li>
+<li><strong>Installation simple :</strong> un QR code reçu par mail, à scanner chez toi en Wi-Fi.</li>
+<li><strong>Service client en français</strong>, joignable par chat si quelque chose ne marche pas à l'arrivée.</li>
+</ul>
+<p>Tu choisis simplement le nombre de jours de ton voyage.</p>
+[[HOLAFLY]]
+<div class="box"><p><strong>Transparence :</strong> le lien ci-dessus est un lien affilié. Si tu achètes via ce lien, le site touche une commission, sans surcoût pour toi. C'est ce qui permet de garder le site gratuit.</p></div>
+
+<h2 id="installer">Installer ton eSIM pas à pas</h2>
+<ol>
+<li><strong>Vérifie que ton téléphone accepte l'eSIM</strong> : iPhone XS ou plus récent, la plupart des Android récents (Samsung Galaxy S20+, Pixel 3+…). Il ne doit pas être bloqué par un opérateur.</li>
+<li><strong>Achète l'eSIM 2 à 3 jours avant le départ.</strong> Le forfait ne démarre en général qu'à la première connexion dans le pays.</li>
+<li><strong>Installe-la chez toi, en Wi-Fi</strong> : Réglages, Données cellulaires, Ajouter une eSIM, puis scan du QR code. Ne supprime jamais l'eSIM ensuite : elle ne se réinstalle pas toujours.</li>
+<li><strong>À l'atterrissage</strong> : choisis l'eSIM pour les données cellulaires, active l'itinérance des données sur cette ligne, et garde ta SIM française pour les appels et SMS.</li>
+</ol>
+<div class="box warn"><p><strong>L'erreur classique :</strong> attendre d'être en Chine pour acheter. Sans internet, tu ne peux pas acheter, et le site du vendeur peut être lent ou bloqué. Achète et installe tout en France.</p></div>
+
+<h2 id="data">Combien de data prévoir ?</h2>
+<table><tr><th>Usage</th><th>Par jour</th></tr>
+<tr><td>Cartes (Amap, Apple Maps)</td><td>50 à 150 Mo</td></tr>
+<tr><td>Alipay, Didi, mini-programmes</td><td>20 à 50 Mo</td></tr>
+<tr><td>WhatsApp, messages, photos envoyées</td><td>100 à 300 Mo</td></tr>
+<tr><td>Instagram, TikTok, vidéos</td><td>500 Mo à 1,5 Go</td></tr></table>
+<p>Avec un forfait limité, compte 10 à 20 Go pour deux semaines. Si tu postes des stories ou regardes des vidéos, l'illimité évite les mauvaises surprises.</p>
+
+<h2 id="vpn">Faut-il quand même un VPN ?</h2>
+<p>Avec l'eSIM, non, tant que tu es sur les données mobiles. Le VPN sert en <strong>Wi-Fi</strong> (hôtel, café), où tu repasses par le réseau chinois. Je conseille d'en installer un en secours avant de partir : j'utilisais LetsVPN quand j'étais en Chine. Tout est expliqué dans <a href="/internet-chine-esim-vpn/">internet en Chine : eSIM ou VPN</a>.</p>
+[[GUIDE]]
+""",
+faq=[("Une eSIM marche-t-elle vraiment en Chine sans VPN ?", "Oui. Une eSIM de voyage étrangère passe par un opérateur hors de Chine : Google, WhatsApp et Instagram fonctionnent sans VPN tant que tu es sur les données mobiles."),
+     ("Aurai-je un numéro chinois avec l'eSIM ?", "Non, les eSIM de voyage donnent de la data, pas de numéro chinois. Ce n'est pas un problème : Alipay, Didi et Trip.com fonctionnent avec ton numéro français."),
+     ("Quand faut-il installer l'eSIM ?", "Chez toi, en Wi-Fi, quelques jours avant le départ. Tu l'actives à l'atterrissage en choisissant la ligne eSIM pour les données."),
+     ("Mon téléphone est-il compatible ?", "iPhone XS et plus récents, et la plupart des Android récents, s'ils ne sont pas bloqués par un opérateur. Tape *#06# : si un numéro EID s'affiche, ton téléphone accepte l'eSIM.")]),
 
 # ---------------------------------------------------------------- VISA
 dict(path="/visa-chine/", en="/en/china-visa-free/", group=1, img="bund", short="Visa Chine : 30 jours sans visa",
@@ -137,7 +188,8 @@ body="""
 </ul>
 [[GUIDE]]
 <h2 id="ensuite">Le visa, c'est le plus simple</h2>
-<p>Le vrai défi, ce n'est pas l'entrée : c'est d'arriver sans moyen de payer et sans internet. Règle ces deux points avant de partir : <a href="/payer-en-chine/">payer avec Alipay</a> et <a href="/internet-chine-esim-vpn/">internet en Chine</a>.</p>
+<p>Le vrai défi, ce n'est pas l'entrée : c'est d'arriver sans moyen de payer et sans internet. Règle ces deux points avant de partir : <a href="/payer-en-chine/">payer avec Alipay</a> et <a href="/esim-chine/">internet avec une eSIM</a>.</p>
+[[HOLAFLY]]
 """,
 faq=[("Combien de temps peut-on rester en Chine sans visa ?", "30 jours pour les Français, Belges, Suisses et beaucoup d'Européens, jusqu'au 31 décembre 2028."),
      ("Peut-on aller à Hong Kong et revenir en Chine ?", "Hong Kong et Macao sont hors de la Chine continentale pour l'immigration. Chaque nouvelle entrée en Chine continentale ouvre une nouvelle période sans visa, sous réserve des règles en vigueur."),
@@ -174,7 +226,7 @@ body="""
 <li>Crée tes comptes en France : la vérification par SMS marche mieux avec ta SIM française.</li>
 <li>Lie ta carte à Alipay et fais vérifier ton passeport.</li>
 <li>Télécharge le chinois hors ligne dans ton traducteur.</li>
-<li>Installe ton VPN (son site est bloqué en Chine).</li>
+<li>Installe ton <a href="/esim-chine/">eSIM</a> en Wi-Fi, et ton VPN en secours (son site est bloqué en Chine).</li>
 <li>Note les adresses de tes hôtels en caractères chinois.</li>
 </ul>
 """,

@@ -33,11 +33,12 @@ body="""
 </ul>
 <h2 id="fail">If a payment fails</h2>
 <ul>
-<li>Check your data connection: the app needs internet to create the code. That's why an <a href="/en/internet-china-esim-vpn/">eSIM</a> matters.</li>
+<li>Check your data connection: the app needs internet to create the code. That's why an <a href="/en/china-esim/">eSIM</a> matters.</li>
 <li>Try another card from a different bank.</li>
 <li>Switch to WeChat Pay.</li>
 <li>Pay cash: withdraw yuan at a major bank ATM (Bank of China, ICBC).</li>
 </ul>
+[[HOLAFLY]]
 """,
 faq=[("Can I pay in dollars or euros in China?", "No. Everything is paid in yuan (RMB). Alipay and WeChat Pay convert from your card automatically."),
      ("Do I still need cash in China?", "Very little, but keep 300 to 500 yuan as a backup in case your phone dies or a small shop refuses foreign cards.")]),
@@ -47,7 +48,7 @@ title="Internet in China (2027): eSIM vs VPN for Google & WhatsApp",
 h1="Internet in China: eSIM or VPN?",
 desc="Google, WhatsApp and Instagram are blocked in China. Travel eSIM, VPN or Chinese SIM: what actually works, how much data you need and how to set it up before you fly.",
 lead="Google, Gmail, WhatsApp, Instagram, YouTube and most Western services are blocked in China. To keep your phone useful you need a solution ready before you leave. The easiest one is a travel eSIM.",
-related=["/en/pay-in-china/", "/en/china-visa-free/", "/en/china-train/"],
+related=["/en/china-esim/", "/en/pay-in-china/", "/en/china-visa-free/"],
 body="""
 <h2 id="blocked">What is blocked</h2>
 <p>The "Great Firewall" blocks Google (Maps, Gmail, Search), WhatsApp, Instagram, Facebook, YouTube, X, most foreign news sites and many AI tools. Apple Maps, iMessage, Outlook and all Chinese apps work fine.</p>
@@ -74,6 +75,41 @@ body="""
 faq=[("Does WhatsApp work in China?", "Not on Chinese networks or Wi-Fi. It works with a foreign eSIM or a VPN."),
      ("Is using a VPN in China legal for tourists?", "Unapproved VPNs are officially banned, but in practice tourists using them are not targeted. A foreign eSIM avoids the question.")]),
 
+dict(path="/en/china-esim/", group=1, img="traininside", short="Best eSIM for China",
+title="Best eSIM for China (2027): Google & WhatsApp Without a VPN",
+h1="China eSIM: which one to pick and how to set it up",
+desc="A travel eSIM lets you use Google, WhatsApp and Instagram in China without a VPN. Which one to choose, how much data you need, step-by-step setup and mistakes to avoid.",
+lead="If you prepare only one thing before China, make it internet. Without data there is no Alipay, no Didi, no translator, no maps. The easiest fix is a travel eSIM you install at home before you fly.",
+related=["/en/internet-china-esim-vpn/", "/en/pay-in-china/", "/en/china-visa-free/"],
+body="""
+<h2 id="why">Why a foreign eSIM changes everything in China</h2>
+<p>On a Chinese SIM or hotel Wi-Fi you are on the Chinese network, where Google, WhatsApp, Instagram, Gmail and YouTube are blocked. A travel eSIM routes your data through an operator outside China, so <strong>your usual apps work without a VPN</strong>, and Chinese apps (Alipay, Didi, Amap) work too.</p>
+<p>Your home SIM stays in the phone, so you still get bank text messages to confirm payments.</p>
+<h2 id="which">My pick: Holafly</h2>
+<ul>
+<li><strong>Unlimited data:</strong> no counting GB while you live on maps, Alipay, Didi and photo translation all day.</li>
+<li><strong>Easy setup:</strong> a QR code by email, scanned at home over Wi-Fi.</li>
+<li><strong>24/7 chat support</strong> if something doesn't work when you land.</li>
+</ul>
+[[HOLAFLY]]
+<div class="box"><p><strong>Disclosure:</strong> this is an affiliate link. If you buy through it the site earns a commission at no extra cost to you, which keeps the site free.</p></div>
+<h2 id="setup">Setting it up step by step</h2>
+<ol>
+<li><strong>Check your phone supports eSIM</strong>: iPhone XS or newer, most recent Androids, and not carrier-locked.</li>
+<li><strong>Buy it 2–3 days before you leave.</strong> Plans usually start at first connection in the destination.</li>
+<li><strong>Install it at home over Wi-Fi</strong> by scanning the QR code. Never delete it afterwards.</li>
+<li><strong>When you land</strong>: set the eSIM as your data line and turn on data roaming for it.</li>
+</ol>
+<div class="box warn"><p><strong>Classic mistake:</strong> waiting until you are in China to buy one. Without data you can't buy it. Do it before you fly.</p></div>
+<h2 id="data">How much data?</h2>
+<p>On a capped plan, 10–20 GB covers two weeks of maps, apps, messages and photos. If you post stories or watch videos, unlimited saves you the stress.</p>
+<h2 id="vpn">Do I still need a VPN?</h2>
+<p>Not on mobile data with the eSIM. A VPN helps on <strong>Wi-Fi</strong> (hotels, cafés). More in <a href="/en/internet-china-esim-vpn/">internet in China: eSIM or VPN</a>.</p>
+""",
+faq=[("Does an eSIM really work in China without a VPN?", "Yes. A foreign travel eSIM routes data outside China, so Google, WhatsApp and Instagram work on mobile data without a VPN."),
+     ("Will I get a Chinese phone number?", "No, travel eSIMs are data only. Alipay, Didi and Trip.com work with your home number."),
+     ("Is my phone compatible?", "iPhone XS and newer and most recent Androids, if not carrier-locked. Dial *#06#: if an EID number shows, your phone supports eSIM.")]),
+
 dict(path="/en/china-visa-free/", group=1, img="bund", short="China visa-free entry",
 title="China Visa-Free Entry 2027: 30 Days & 240-Hour Transit",
 h1="Do you need a visa for China in 2027?",
@@ -96,7 +132,8 @@ body="""
 <h2 id="visa">When you still need a visa</h2>
 <ul><li>Stays over 30 days.</li><li>Work, internships, study.</li><li>Journalism.</li><li>Tibet also requires a special permit arranged by an agency.</li></ul>
 <h2 id="next">The visa is the easy part</h2>
-<p>The real challenge is arriving without a way to pay and without internet. Sort out <a href="/en/pay-in-china/">Alipay</a> and <a href="/en/internet-china-esim-vpn/">an eSIM</a> before you fly.</p>
+<p>The real challenge is arriving without a way to pay and without internet. Sort out <a href="/en/pay-in-china/">Alipay</a> and <a href="/en/china-esim/">an eSIM</a> before you fly.</p>
+[[HOLAFLY]]
 """,
 faq=[("Can Americans visit China without a visa?", "Not under the 30-day scheme at the time of writing, but they can use the 240-hour visa-free transit when travelling on to a third country."),
      ("Does visa-free entry cover Tibet?", "No. Tibet requires a special permit arranged through an approved agency.")]),
