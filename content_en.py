@@ -11,6 +11,7 @@ body="""
 <h2 id="how">How people pay in China today</h2>
 <p>Mobile payments have replaced cash and cards. Most shops have a QR code on the counter: you scan it, type the amount, done. In bigger shops it's the other way round: you show your payment code and the cashier scans it.</p>
 <p>Visa and Mastercard work in big hotels and some malls, but rarely elsewhere, and many small vendors no longer keep change. <strong>Without a payment app you will struggle from day one.</strong></p>
+[[IMG hotpot|Chongqing hotpot: in restaurants too, you pay with your phone]]
 <h2 id="setup">Set up Alipay with your bank card</h2>
 <ol>
 <li>Download <strong>Alipay</strong> (the blue app) from the App Store or Google Play.</li>
@@ -22,6 +23,7 @@ body="""
 <div class="box"><p><strong>Tip:</strong> tell your bank you are travelling to China and make sure foreign and online payments are enabled. It is the most common reason for declined payments.</p></div>
 <h2 id="wechat">What about WeChat Pay?</h2>
 <p>WeChat is the messaging app everyone uses in China, and it includes a wallet. Link your card the same way: it is a useful backup if Alipay fails, and handy to chat with hotels and guides.</p>
+[[IMG hutong|A Beijing hutong: even small shops take QR code payments]]
 <h2 id="fees">Fees and limits</h2>
 <p>Historically Alipay charged nothing on payments under ¥200 (about $28) and around 3% above that, and your bank may add its own foreign transaction fee. Conditions change, so check the confirmation screen: fees are shown before you pay. Per-transaction and yearly limits are well above what a tourist needs.</p>
 <h2 id="daily">Everyday payments</h2>
@@ -52,6 +54,7 @@ related=["/en/china-esim/", "/en/pay-in-china/", "/en/china-visa-free/"],
 body="""
 <h2 id="blocked">What is blocked</h2>
 <p>The "Great Firewall" blocks Google (Maps, Gmail, Search), WhatsApp, Instagram, Facebook, YouTube, X, most foreign news sites and many AI tools. Apple Maps, iMessage, Outlook and all Chinese apps work fine.</p>
+[[IMG bund|The Bund in Shanghai: to post the view on Instagram you need an eSIM or a VPN]]
 <h2 id="esim">The easy option: a travel eSIM</h2>
 <p>A foreign eSIM (Holafly, Airalo, Nomad…) routes your data through an operator outside China, so <strong>Google, WhatsApp and Instagram work without a VPN</strong>.</p>
 <ul>
@@ -65,6 +68,7 @@ body="""
 <h2 id="vpn">What about a VPN?</h2>
 <p>A VPN mostly matters on <strong>Wi-Fi</strong> (hotels, cafés), where you are on the Chinese network and everything is blocked. Install it before you go: VPN websites are blocked in China. The one I used while living in China was <strong>LetsVPN</strong>, downloaded from its official site.</p>
 <div class="box warn"><p>Free VPNs almost never work in China, and even good ones drop sometimes. Use the eSIM as your base and the VPN as backup.</p></div>
+[[IMG traininside|On Chinese high-speed trains, mobile data works most of the way]]
 <h2 id="compare">Comparison</h2>
 <table><tr><th>Option</th><th>Google / WhatsApp</th><th>Ease</th><th>Best for</th></tr>
 <tr><td>Travel eSIM</td><td>Yes, no VPN needed</td><td>Very easy</td><td>Everyone, first trip</td></tr>
@@ -85,6 +89,7 @@ body="""
 <h2 id="why">Why a foreign eSIM changes everything in China</h2>
 <p>On a Chinese SIM or hotel Wi-Fi you are on the Chinese network, where Google, WhatsApp, Instagram, Gmail and YouTube are blocked. A travel eSIM routes your data through an operator outside China, so <strong>your usual apps work without a VPN</strong>, and Chinese apps (Alipay, Didi, Amap) work too.</p>
 <p>Your home SIM stays in the phone, so you still get bank text messages to confirm payments.</p>
+[[IMG metro|Shanghai metro: with an eSIM, Google Maps and your apps work everywhere]]
 <h2 id="which">My pick: Holafly</h2>
 <ul>
 <li><strong>Unlimited data:</strong> no counting GB while you live on maps, Alipay, Didi and photo translation all day.</li>
@@ -101,6 +106,7 @@ body="""
 <li><strong>When you land</strong>: set the eSIM as your data line and turn on data roaming for it.</li>
 </ol>
 <div class="box warn"><p><strong>Classic mistake:</strong> waiting until you are in China to buy one. Without data you can't buy it. Do it before you fly.</p></div>
+[[IMG bund|The Bund, Shanghai]]
 <h2 id="data">How much data?</h2>
 <p>On a capped plan, 10–20 GB covers two weeks of maps, apps, messages and photos. If you post stories or watch videos, unlimited saves you the stress.</p>
 <h2 id="vpn">Do I still need a VPN?</h2>
@@ -120,6 +126,7 @@ body="""
 <h2 id="who">Who can enter without a visa</h2>
 <p>Citizens of France, Germany, Spain, Italy, the Netherlands, Belgium, Switzerland, Ireland and many other countries can enter mainland China <strong>visa-free for up to 30 days</strong> for tourism, business, family visits or transit. The list keeps growing: check the Chinese embassy website in your country for the current list.</p>
 <div class="box warn"><p><strong>Always check before you travel:</strong> rules change. The reference is the Chinese embassy in your country and your government's travel advice.</p></div>
+[[IMG forbidden|The Forbidden City, Beijing]]
 <h2 id="conditions">Conditions</h2>
 <ul>
 <li>Ordinary passport valid for at least 6 months, with blank pages.</li>
@@ -129,6 +136,7 @@ body="""
 </ul>
 <h2 id="transit">240-hour visa-free transit</h2>
 <p>If your country is not on the 30-day list (for example the United States), you can use the visa-free transit of up to 240 hours (10 days): you must arrive from one country and leave to a <strong>third country</strong> (not a round trip), and stay within the permitted regions.</p>
+[[IMG jinshanling|The Great Wall at Jinshanling]]
 <h2 id="visa">When you still need a visa</h2>
 <ul><li>Stays over 30 days.</li><li>Work, internships, study.</li><li>Journalism.</li><li>Tibet also requires a special permit arranged by an agency.</li></ul>
 <h2 id="next">The visa is the easy part</h2>
@@ -181,10 +189,12 @@ body="""
 <tr><td>10–11</td><td>Hangzhou or Suzhou</td><td>West Lake, classical gardens</td></tr>
 <tr><td>12–14</td><td>Shanghai</td><td>The Bund, Former French Concession, Yu Garden, a water town</td></tr></table>
 [[IMG jinshanling|The Great Wall at Jinshanling, far quieter than Badaling]]
+[[IMG terracotta|The Terracotta Army in Xi'an]]
 <h2 id="trains">Getting between stops</h2>
 <ul><li>Beijing → Xi'an: high-speed train, about 4.5 to 6 h.</li><li>Xi'an → Chengdu: about 3.5 to 4 h.</li>
 <li>Chengdu → Shanghai/Hangzhou: fly (about 3 h).</li><li>Hangzhou → Shanghai: about 1 h.</li></ul>
 [[TRIP_TRAIN]]
+[[IMG guilin|The Li River between Guilin and Yangshuo]]
 <h2 id="nature">Nature variation: the South</h2>
 <p>Swap Xi'an and Chengdu for <strong>Guilin and Yangshuo</strong> (Li River, Longji rice terraces) and <strong>Yunnan</strong> (Dali, Lijiang and the much quieter village of Shaxi).</p>
 <div class="box"><p><strong>Avoid Chinese holidays:</strong> Golden Week (1–7 October) and Chinese New Year mean packed sights, sold-out trains and doubled hotel prices.</p></div>

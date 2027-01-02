@@ -14,6 +14,7 @@ body="""
 <p>Les paiements mobiles ont remplacé les espèces et la carte. Dans la plupart des commerces, il y a un QR code collé au comptoir : tu le scannes avec ton appli, tu tapes le montant, c'est payé. Dans les commerces plus grands, c'est l'inverse : tu montres ton QR code et le caissier le scanne.</p>
 <p>Ta carte Visa ou Mastercard passe dans les grands hôtels, certains centres commerciaux et les boutiques de luxe, mais rarement ailleurs. Et beaucoup de petits commerçants n'ont plus de monnaie. <strong>Sans appli de paiement, tu vas galérer dès le premier jour.</strong></p>
 
+[[IMG hotpot|Hotpot à Chongqing : au restaurant aussi, tout se paie avec le téléphone]]
 <h2 id="installer">Installer Alipay avec ta carte bancaire</h2>
 <p>Alipay est le plus simple pour un touriste. À faire en France, quand tu reçois encore les SMS de ta banque :</p>
 <ol>
@@ -28,6 +29,7 @@ body="""
 <h2 id="wechat">Et WeChat Pay ?</h2>
 <p>WeChat est la messagerie que tout le monde utilise en Chine, et elle a aussi un portefeuille (WeChat Pay). Tu peux y lier ta carte de la même façon. C'est utile comme solution de secours si Alipay bloque, et pour discuter avec ton hôtel ou ton guide. Mais pour payer, Alipay suffit dans 95 % des cas.</p>
 
+[[IMG hutong|Un hutong de Pékin : même chez les petits commerçants, on scanne un QR code]]
 <h2 id="frais">Frais et plafonds</h2>
 <p>Les paiements avec une carte étrangère peuvent avoir des frais : historiquement, Alipay ne prenait rien sous 200 ¥ (environ 25 €) et environ 3 % au-delà. Ta banque peut aussi ajouter ses propres frais de change. Les conditions évoluent, donc regarde l'écran de confirmation avant de payer : les frais y sont indiqués.</p>
 <p>Il y a aussi des plafonds par transaction et par an, largement suffisants pour un voyage touristique.</p>
@@ -69,6 +71,7 @@ body="""
 <h2 id="bloque">Ce qui est bloqué en Chine</h2>
 <p>Le « grand pare-feu » bloque Google (Maps, Gmail, Drive, recherche), WhatsApp, Instagram, Facebook, YouTube, X, la plupart des sites d'actualité étrangers et beaucoup d'IA. Ce qui marche sans rien faire : Apple Maps (assez bien en Chine), iMessage, Outlook, Booking, et toutes les applis chinoises.</p>
 
+[[IMG bund|Le Bund à Shanghai : pour poster la vue sur Instagram, il faut une eSIM ou un VPN]]
 <h2 id="esim">La solution simple : une eSIM de voyage</h2>
 <p>Une eSIM étrangère (Holafly, Airalo, Nomad…) fait passer ta connexion par un opérateur hors de Chine. Résultat : <strong>Google, WhatsApp et Instagram fonctionnent sans VPN</strong>. C'est le plus simple pour un premier voyage.</p>
 <ul>
@@ -85,6 +88,7 @@ body="""
 <p>Un VPN sert surtout quand tu es en <strong>Wi-Fi</strong> (hôtel, café) : là, tu passes par le réseau chinois et tout est bloqué. Il faut l'installer avant de partir, car les sites des VPN sont bloqués en Chine et ils ne sont pas sur l'App Store chinois. Le VPN que j'utilisais en Chine était <strong>LetsVPN</strong>, à télécharger depuis son site officiel avant le départ.</p>
 <div class="box warn"><p><strong>Attention :</strong> les VPN gratuits ne marchent quasiment jamais en Chine, et même les bons VPN coupent parfois. C'est pour ça que l'eSIM reste la base, et le VPN le secours.</p></div>
 
+[[IMG traininside|Dans le TGV chinois, le réseau mobile capte presque tout le trajet]]
 <h2 id="comparatif">eSIM, VPN ou SIM chinoise : le comparatif</h2>
 <table><tr><th>Solution</th><th>Google / WhatsApp</th><th>Simplicité</th><th>Pour qui</th></tr>
 <tr><td>eSIM de voyage</td><td>Oui, sans VPN</td><td>Très simple</td><td>Tout le monde, premier voyage</td></tr>
@@ -115,6 +119,7 @@ body="""
 <p>Avec une SIM chinoise ou le Wi-Fi de l'hôtel, tu passes par le réseau chinois : Google, WhatsApp, Instagram, Gmail et YouTube sont bloqués. Une eSIM de voyage fait transiter tes données par un opérateur hors de Chine. Résultat : <strong>tes applis habituelles marchent comme en France, sans VPN</strong>, et les applis chinoises (Alipay, Didi, Amap) marchent aussi.</p>
 <p>Autre avantage : ta SIM française reste dans le téléphone. Tu continues à recevoir tes SMS de banque, utiles pour valider un paiement.</p>
 
+[[IMG metro|Le métro de Shanghai : avec une eSIM, Google Maps et tes applis marchent partout]]
 <h2 id="laquelle">Laquelle je conseille : Holafly</h2>
 <p>Pour un voyage touristique, je conseille <strong>Holafly</strong>, pour trois raisons :</p>
 <ul>
@@ -135,6 +140,7 @@ body="""
 </ol>
 <div class="box warn"><p><strong>L'erreur classique :</strong> attendre d'être en Chine pour acheter. Sans internet, tu ne peux pas acheter, et le site du vendeur peut être lent ou bloqué. Achète et installe tout en France.</p></div>
 
+[[IMG bund|Le Bund, Shanghai]]
 <h2 id="data">Combien de data prévoir ?</h2>
 <table><tr><th>Usage</th><th>Par jour</th></tr>
 <tr><td>Cartes (Amap, Apple Maps)</td><td>50 à 150 Mo</td></tr>
@@ -164,6 +170,7 @@ body="""
 <p>Les ressortissants de France, Belgique, Suisse, Luxembourg, et de nombreux autres pays européens peuvent entrer en Chine continentale <strong>sans visa jusqu'à 30 jours</strong>, pour du tourisme, une visite familiale, des affaires ou un transit. Les Canadiens en bénéficient aussi. La mesure a été prolongée <strong>jusqu'au 31 décembre 2028</strong>.</p>
 <div class="box warn"><p><strong>Vérifie toujours avant de partir :</strong> les règles évoluent. La référence, c'est le site de l'ambassade de Chine dans ton pays et la fiche <a href="https://www.diplomatie.gouv.fr/fr/conseils-aux-voyageurs/conseils-par-pays-destination/chine/">Conseils aux voyageurs</a>.</p></div>
 
+[[IMG forbidden|La Cité interdite, à Pékin]]
 <h2 id="conditions">Les conditions</h2>
 <ul>
 <li>Passeport ordinaire valide au moins 6 mois après ton arrivée, avec des pages libres.</li>
@@ -176,6 +183,7 @@ body="""
 <p>Tu remplis une carte d'arrivée (souvent en ligne ou sur des bornes à l'aéroport), tu passes l'immigration avec tes empreintes digitales, et c'est tout. Garde l'adresse de ton premier hôtel en chinois sur ton téléphone : on peut te la demander.</p>
 <p>Ensuite, chaque hôtel enregistre ton passeport auprès de la police. Si tu dors chez un particulier, il doit te déclarer au commissariat dans les 24 h.</p>
 
+[[IMG jinshanling|La Grande Muraille à Jinshanling]]
 <h2 id="transit">Le transit sans visa 240 heures</h2>
 <p>Pour les nationalités qui n'ont pas l'exemption de 30 jours (par exemple les Américains), il existe le transit sans visa jusqu'à 240 heures (10 jours) : il faut arriver d'un pays et repartir vers un <strong>pays tiers</strong> (pas un aller-retour), en restant dans les régions autorisées.</p>
 
@@ -221,6 +229,7 @@ body="""
 <p>Le meilleur dictionnaire chinois, hors ligne, avec reconnaissance d'écriture. Utile pour comprendre un panneau.</p>
 <div class="box"><p><strong>En bonus :</strong> Dianping pour trouver les restos les mieux notés par les Chinois, et Xiaohongshu (RedNote) pour dénicher les spots peu connus. Les deux sont en chinois, mais la traduction de l'écran suffit.</p></div>
 [[GUIDE]]
+[[IMG metro|Le métro de Shanghai]]
 <h2 id="avant">À faire avant de partir</h2>
 <ul>
 <li>Crée tes comptes en France : la vérification par SMS marche mieux avec ta SIM française.</li>
@@ -291,6 +300,7 @@ body="""
 <h2 id="pourquoi">Pourquoi certains hôtels refusent les étrangers</h2>
 <p>Les hôtels doivent enregistrer le passeport de chaque client étranger auprès de la police. Seuls ceux qui ont l'autorisation et le système pour le faire peuvent t'accueillir. Les petits hôtels bon marché ne l'ont souvent pas.</p>
 
+[[IMG pingyao|La vieille ville de Pingyao, Shanxi]]
 <h2 id="trouver">Comment trouver un hôtel autorisé</h2>
 <ol>
 <li><strong>Réserve sur Trip.com</strong> : la plupart des annonces indiquent si l'hôtel accepte les étrangers. En cas de doute, écris à l'hôtel par la messagerie de l'appli avant de payer.</li>
@@ -306,6 +316,7 @@ body="""
 <tr><td>Maison d'hôtes (minsu) dans les villages</td><td>20 à 60 €</td><td>Charmant, vérifie qu'elle accepte les étrangers</td></tr>
 <tr><td>Airbnb, chez l'habitant</td><td>variable</td><td>Risqué : l'enregistrement à la police reste obligatoire et certains hôtes ne le font pas</td></tr></table>
 
+[[IMG hutong|Un hutong de Pékin : beaucoup d'auberges se cachent dans ces ruelles]]
 <h2 id="conseils">Mes conseils</h2>
 <ul>
 <li>Garde l'adresse de chaque hôtel en caractères chinois dans ton téléphone, pour la montrer au chauffeur.</li>
@@ -334,6 +345,7 @@ body="""
 <tr><td>10 à 11</td><td>Hangzhou ou Suzhou</td><td>Lac de l'Ouest, jardins classiques</td></tr>
 <tr><td>12 à 14</td><td>Shanghai</td><td>Bund, concession française, Yu Garden, village d'eau (Xitang ou Zhujiajiao)</td></tr></table>
 [[IMG jinshanling|La Grande Muraille à Jinshanling, beaucoup plus calme que Badaling]]
+[[IMG terracotta|L'armée de terre cuite, à Xi'an]]
 <h2 id="trains">Les trajets entre les étapes</h2>
 <ul>
 <li>Pékin → Xi'an : TGV, environ 4 h 30 à 6 h.</li>
@@ -344,6 +356,7 @@ body="""
 [[TRIP_TRAIN]]
 <h2 id="nature">Variante nature : le Sud</h2>
 <p>Remplace Xi'an et Chengdu par <strong>Guilin et Yangshuo</strong> (rivière Li, rizières de Longji, vélo dans la campagne) et le <strong>Yunnan</strong> (Kunming, Dali, Lijiang, et le village de Shaxi, beaucoup plus calme). Arrivée à Shanghai ou Hong Kong.</p>
+[[IMG guilin|La rivière Li, entre Guilin et Yangshuo]]
 <h2 id="court">Si tu n'as que 10 jours</h2>
 <p>Pékin (3 jours) → Xi'an (2 jours) → Shanghai (3 jours), avec une journée à Hangzhou ou Suzhou. Évite de vouloir tout faire : les distances sont énormes.</p>
 <div class="box"><p><strong>Conseil :</strong> regarde le calendrier des vacances chinoises avant de fixer tes dates. Pendant la Golden Week (1er au 7 octobre) et le Nouvel An chinois, les sites sont saturés et les trains complets. Voir <a href="/quand-partir-en-chine/">quand partir en Chine</a>.</p></div>
@@ -368,6 +381,7 @@ body="""
 <tr><td>Yunnan</td><td>Octobre à avril</td><td>Juin-septembre (mousson)</td></tr>
 <tr><td>Sichuan de l'Ouest, plateau tibétain</td><td>Mai-juin, septembre-octobre</td><td>Hiver très froid, routes fermées</td></tr></table>
 
+[[IMG wuyuan|Wuyuan, dans le Jiangxi]]
 <h2 id="vacances">Les vacances chinoises à éviter</h2>
 <p>C'est le point le plus important. Pendant ces périodes, des centaines de millions de Chinois voyagent en même temps : sites saturés, trains complets, prix des hôtels doublés.</p>
 <ul>
@@ -378,6 +392,7 @@ body="""
 </ul>
 <div class="box warn"><p>Si tu dois partir pendant ces dates, va dans des lieux moins connus et réserve trains et hôtels dès l'ouverture des ventes. Idées dans <a href="/chine-hors-des-sentiers-battus/">la Chine hors des sentiers battus</a>.</p></div>
 
+[[IMG harbin|Harbin, dans le nord-est : l'hiver y est glacial]]
 <h2 id="mois">Mois par mois, en résumé</h2>
 <ul>
 <li><strong>Mars à mai :</strong> excellent presque partout (attention au 1er mai).</li>
@@ -407,6 +422,7 @@ body="""
 <tr><td><strong>Total par jour</strong></td><td><strong>35 à 55 €</strong></td><td><strong>85 à 135 €</strong></td></tr></table>
 <p>À ajouter : les trains entre les villes (par exemple environ 80 € pour Pékin-Shanghai en seconde classe) et les vols intérieurs.</p>
 
+[[IMG streetfood|La street food, le meilleur rapport qualité-prix de Chine]]
 <h2 id="vol">Le vol</h2>
 <p>Un aller-retour Paris-Pékin ou Paris-Shanghai coûte en général entre 500 et 900 € selon la saison, moins avec une escale et en réservant tôt. Les compagnies chinoises sont souvent les moins chères.</p>
 
@@ -420,6 +436,7 @@ body="""
 </ul>
 <p><strong>Total : environ 1 700 € par personne</strong> pour un voyage confortable de deux semaines, vol compris.</p>
 [[IMG hotpot|Hotpot : l'un des repas les plus conviviaux, et rarement cher]]
+[[IMG metro|Le métro de Shanghai, quelques yuans le trajet]]
 <h2 id="economiser">Comment économiser</h2>
 <ul>
 <li>Mange là où mangent les Chinois : cantines, marchés, restos de nouilles.</li>
@@ -444,12 +461,14 @@ body="""
 <p>La plus connue, surtout à Pékin (place Tian'anmen, Wangfujing) et à Shanghai (Nanjing Road, le Bund). Des jeunes sympathiques, parlant bien anglais, engagent la conversation (« on veut pratiquer notre anglais ») puis te proposent une dégustation de thé ou un verre. À la fin, l'addition fait plusieurs centaines d'euros.</p>
 <p><strong>Comment l'éviter :</strong> refuse poliment toute invitation d'inconnus vers un salon de thé ou un bar qu'ils choisissent.</p>
 
+[[IMG forbidden|La Cité interdite, à Pékin : un des quartiers où l'on t'invite à « boire le thé »]]
 <h2 id="art">Les « étudiants en art »</h2>
 <p>Même principe : on t'invite à voir une « exposition d'étudiants », puis on te pousse à acheter une peinture à un prix délirant.</p>
 
 <h2 id="taxi">Les faux taxis et chauffeurs sans compteur</h2>
 <p>À la sortie des aéroports et des gares, des rabatteurs proposent un taxi. Ignore-les : suis les panneaux vers la file de taxis officiels, ou commande un <strong>Didi</strong> dans Alipay, avec un prix affiché à l'avance.</p>
 
+[[IMG bund|Le Bund à Shanghai, autre lieu classique de l'arnaque au thé]]
 <h2 id="autres">Les autres pièges</h2>
 <ul>
 <li><strong>Les faux guides</strong> près des grands sites, qui t'emmènent dans des boutiques où ils touchent une commission.</li>
@@ -528,6 +547,7 @@ body="""
 <li><strong>Tianzifang et Xintiandi :</strong> des ruelles de maisons shikumen transformées, touristiques mais jolies.</li>
 </ul>
 
+[[IMG suzhou|Un jardin de Suzhou, à 30 minutes de Shanghai en TGV]]
 <h2 id="excursions">Les excursions</h2>
 <ul>
 <li><strong>Villages d'eau :</strong> Zhujiajiao (accessible en métro) ou Xitang (en train), plus calme en semaine.</li>
@@ -541,6 +561,7 @@ body="""
 <tr><td>Ancienne concession française (Jing'an, Xuhui)</td><td>Ambiance, cafés, restos</td></tr>
 <tr><td>Près de la gare de Hongqiao</td><td>Uniquement si tu prends un train tôt</td></tr></table>
 [[TRIP_HOTEL]]
+[[IMG metro|Le métro de Shanghai]]
 <h2 id="pratique">Infos pratiques</h2>
 <ul>
 <li><strong>Depuis l'aéroport de Pudong :</strong> métro ligne 2, ou le Maglev (train à sustentation magnétique) jusqu'à Longyang Road, puis métro.</li>
@@ -574,6 +595,7 @@ body="""
 </ul>
 <p>Et tout ça au moment où tu n'as pas encore de repères, parfois pas encore de réseau, et un stage ou des cours qui commencent le lundi.</p>
 
+[[IMG metro|Le métro de Shanghai : vise un logement à quelques minutes d'une station]]
 <h2 id="solution">La solution simple : l'appart-hôtel longue durée</h2>
 <p>Un appart-hôtel, c'est un vrai appartement meublé, avec cuisine, dans une résidence qui fonctionne comme un hôtel. Pour un séjour de quelques mois, c'est de loin l'option la plus tranquille :</p>
 <ul>
@@ -589,6 +611,7 @@ body="""
 <p>Quand on part à deux ou avec une école qui gère le logement, on s'en sort. Quand on arrive seul, c'est une autre histoire : les premiers jours, tu découvres le paiement mobile, le métro, la langue, la fatigue du décalage horaire, et tu n'as personne pour t'aider à lire un contrat ou appeler un propriétaire.</p>
 <p>Avec un appart-hôtel, tu as une adresse fixe dès l'atterrissage, une réception qui peut t'aider, et tu peux consacrer tes premiers jours à ton stage, tes cours et à découvrir la ville, pas à chercher un toit.</p>
 
+[[IMG xitang|Xitang, une escapade facile le week-end]]
 <h2 id="comparatif">Comparatif</h2>
 <table><tr><th></th><th>Appartement classique</th><th>Appart-hôtel longue durée</th><th>Hôtel</th></tr>
 <tr><td>Démarches</td><td>Agence, contrat en chinois</td><td>Simples</td><td>Aucune</td></tr>
